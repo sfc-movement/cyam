@@ -20,15 +20,29 @@ window.SITE = (() => {
     <button type="button" class="gnb-t" aria-expanded="false" aria-controls="sub${i}">${esc(m.t)}</button>
     <ul class="sub" id="sub${i}">${m.items.map(it => `<li>${link(it)}</li>`).join('')}</ul></li>`).join('');
   const items = [...gnb.children];
-  const closeAll = except => items.forEach(li => { if (li !== except) { li.classList.remove('open'); li.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+  // 강조 바: 바 하나가 누른 메뉴로 미끄러지듯 이동. 닫히면 현재 페이지 메뉴(없으면 숨김)로 돌아감
+  const bar = document.createElement('li'); bar.className = 'gnb-bar'; bar.setAttribute('aria-hidden', 'true'); gnb.append(bar);
+  const onLi = items.find(li => li.classList.contains('on'));
+  let sel = null;
+  const place = () => {
+    const li = sel || onLi;
+    items.forEach(x => x.classList.toggle('sel', x === sel));
+    gnb.classList.toggle('picking', !!sel);
+    if (!li) { bar.style.opacity = 0; return; }
+    if (bar.style.opacity !== '1' && !bar.style.width) { bar.style.transition = 'none'; requestAnimationFrame(() => bar.style.transition = ''); }
+    bar.style.left = li.offsetLeft + 'px'; bar.style.width = li.offsetWidth + 'px'; bar.style.opacity = 1;
+  };
+  const shut = li => { li.classList.remove('open'); li.firstElementChild.setAttribute('aria-expanded', 'false'); if (sel === li) { sel = null; place(); } };
+  const closeAll = except => items.forEach(li => { if (li !== except) shut(li); });
   items.forEach(li => {
     const btn = li.firstElementChild; let t;
     const open = () => { clearTimeout(t); closeAll(li); li.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); };
-    const close = () => { t = setTimeout(() => { li.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }, 140); };
+    const close = () => { t = setTimeout(() => shut(li), 140); };
     li.addEventListener('mouseenter', open); li.addEventListener('mouseleave', close);
-    btn.addEventListener('click', () => li.classList.contains('open') ? (li.classList.remove('open'), btn.setAttribute('aria-expanded','false')) : open());
+    btn.addEventListener('click', () => { if (sel === li) return shut(li); open(); sel = li; place(); });
     li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) close(); });
   });
+  place(); addEventListener('resize', place); document.fonts && document.fonts.ready.then(place);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
   document.addEventListener('click', e => { if (!gnb.contains(e.target)) closeAll(); });
 
