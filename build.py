@@ -1,5 +1,5 @@
 """src/ 조각을 합쳐 루트의 index.html, about.html 을 만든다. python3 build.py"""
-import pathlib, re
+import pathlib, re, hashlib
 R=pathlib.Path(__file__).parent; S=R/'src'
 lnb_univ=(S/'_lnb_univ.html').read_text()
 logo=(S/'logo.svg').read_text(); wm=(S/'wm.svg').read_text()
@@ -13,8 +13,9 @@ PAGES=[
  ('forum.html','대학사역포럼 · Campus &amp; Young Adult Ministries','시대적 변화와 대학생들의 삶과 문화를 이해하고, 대학사역의 방향과 전략을 함께 모색합니다.','대학사역',S/'forum.html',[]),
  ('forum-2026-fall.html','2026 가을 대학사역포럼 · Campus &amp; Young Adult Ministries','매력적인 공동체 만들기 — 지난 주 온 친구는 왜 다시 안 올까? 2026 가을 대학사역포럼 스케치','대학사역',S/'forum-2026-fall.html',[]),
 ]
+def ver(f): return hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
 for out,title,desc,menu,main,js in PAGES:
-    scripts=''.join(f'<script src="{j}"></script>\n' for j in ['assets/site.js',*js])
+    scripts=''.join(f'<script src="{j}?v={ver(j)}"></script>\n' for j in ['assets/site.js',*js])
     html=f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,7 +25,7 @@ for out,title,desc,menu,main,js in PAGES:
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={ver('assets/site.css')}">
 </head>
 <body data-menu="{menu}">
 {header}
