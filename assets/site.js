@@ -1,0 +1,51 @@
+/* 모든 페이지 공통: 메뉴(머리띠·메가메뉴·서랍·바닥 사이트맵)와 '준비 중' 알림.
+   메뉴를 고칠 때는 이 MENU 배열만 고치면 된다. href 가 없으면 '준비 중'. */
+window.SITE = (() => {
+  const J = 'https://hanrimrnf-star.github.io/joy-letters/', F = 'https://sfc-movement.github.io/field/';
+  const MENU = [
+    {t:'대학청년사역부', d:'부서 소개와 섬기는 사람들', items:[{t:'대학청년사역부 소개', href:'about.html', own:1},{t:'섬기는 사람들', href:'people.html', own:1}]},
+    {t:'대학사역', d:'캠퍼스 현장을 잇는 사역', items:[{t:'대학사역위원회', href:'committee.html', own:1},{t:'대학사역자료'},{t:'대학사역포럼', href:'forum.html', own:1},{t:'대학생대회', href:'https://hanrimrnf-star.github.io/sfc-winter/'},{t:'전국 학원연합 학생신앙운동'}]},
+    {t:'청년사역', d:'교회 대학청년부와 함께', items:[{t:'청년사역자료'},{t:'청년사역자세미나'},{t:'청년과 SFC'}]},
+    {t:'영역사역', d:'삶의 모든 영역에서 하나님의 주권을', items:[{t:'영역운동자료', href:F+'about/'},{t:'영역협의체', href:F}]},
+    {t:'학생사역연구소', d:'학생사역을 연구하고 정리합니다', items:[{t:'학생사역진'},{t:'학생사역 연구'}]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const link = (i, cls='') => i.href
+    ? `<a class="${cls}${i.own?'':' ext'}" href="${esc(i.href)}">${esc(i.t)}</a>`
+    : `<a class="${cls} soon" href="#" data-soon="${esc(i.t)}">${esc(i.t)}</a>`;
+
+  const top = document.getElementById('top'), gnb = document.getElementById('gnb');
+  const here = document.body.dataset.menu;
+  gnb.innerHTML = MENU.map((m, i) => `<li${m.t===here?' class="on"':''}>
+    <button type="button" class="gnb-t" aria-expanded="false" aria-controls="sub${i}">${esc(m.t)}</button>
+    <ul class="sub" id="sub${i}">${m.items.map(it => `<li>${link(it)}</li>`).join('')}</ul></li>`).join('');
+  const items = [...gnb.children];
+  const closeAll = except => items.forEach(li => { if (li !== except) { li.classList.remove('open'); li.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+  items.forEach(li => {
+    const btn = li.firstElementChild; let t;
+    const open = () => { clearTimeout(t); closeAll(li); li.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); };
+    const close = () => { t = setTimeout(() => { li.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }, 140); };
+    li.addEventListener('mouseenter', open); li.addEventListener('mouseleave', close);
+    btn.addEventListener('click', () => li.classList.contains('open') ? (li.classList.remove('open'), btn.setAttribute('aria-expanded','false')) : open());
+    li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) close(); });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('click', e => { if (!gnb.contains(e.target)) closeAll(); });
+
+  const drawer = document.getElementById('drawer'), burger = document.getElementById('burger');
+  drawer.innerHTML = MENU.map(m => `<details${m.t===here?' open':''}><summary>${esc(m.t)}</summary><ul>${m.items.map(i => `<li>${link(i)}</li>`).join('')}</ul></details>`).join('');
+  burger.addEventListener('click', () => {
+    const o = drawer.classList.toggle('open');
+    burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기');
+  });
+
+  document.getElementById('map').innerHTML = MENU.map(m => `<div><h4>${esc(m.t)}</h4>${m.items.map(i => i.href ? `<a href="${esc(i.href)}">${esc(i.t)}</a>` : `<a href="#" data-soon="${esc(i.t)}">${esc(i.t)}</a>`).join('')}</div>`).join('');
+
+  const toast = document.getElementById('toast'); let tt;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-soon]'); if (!a) return; e.preventDefault();
+    toast.textContent = `‘${a.dataset.soon}’ 페이지는 준비 중이에요`; toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200);
+  });
+  return {MENU, esc, link, J, F};
+})();
