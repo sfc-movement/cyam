@@ -46,7 +46,10 @@ window.SITE = (() => {
   document.addEventListener('click', e => { if (!gnb.contains(e.target)) closeAll(); });
 
   const drawer = document.getElementById('drawer'), burger = document.getElementById('burger');
-  drawer.innerHTML = MENU.map(m => `<details${m.t===here?' open':''}><summary>${esc(m.t)}</summary><ul>${m.items.map(i => `<li>${link(i)}</li>`).join('')}</ul></details>`).join('');
+  drawer.innerHTML = MENU.map(m => `<details name="drawer-menu"${m.t===here?' open':''}><summary>${esc(m.t)}</summary><ul>${m.items.map(i => `<li>${link(i)}</li>`).join('')}</ul></details>`).join('');
+  // 서랍 메뉴: 하나를 열면 나머지는 닫힘 (name 속성 미지원 브라우저 대비)
+  const folds = [...drawer.querySelectorAll('details')];
+  folds.forEach(d => d.addEventListener('toggle', () => { if (d.open) folds.forEach(o => { if (o !== d) o.open = false; }); }));
   burger.addEventListener('click', () => {
     const o = drawer.classList.toggle('open');
     burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기');
