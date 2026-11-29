@@ -20,12 +20,11 @@ window.SITE = (() => {
     <button type="button" class="gnb-t" aria-expanded="false" aria-controls="sub${i}">${esc(m.t)}</button>
     <ul class="sub" id="sub${i}">${m.items.map(it => `<li>${link(it)}</li>`).join('')}</ul></li>`).join('');
   const items = [...gnb.children];
-  // 강조 바: 바 하나가 누른 메뉴로 미끄러지듯 이동. 닫히면 현재 페이지 메뉴(없으면 숨김)로 돌아감
+  // 강조 바: 모든 페이지에서 누른 메뉴로만 미끄러지듯 이동, 닫히면 숨김 (현재 페이지 메뉴는 파란 글씨로만 표시)
   const bar = document.createElement('li'); bar.className = 'gnb-bar'; bar.setAttribute('aria-hidden', 'true'); gnb.append(bar);
-  const onLi = items.find(li => li.classList.contains('on'));
   let sel = null;
   const place = () => {
-    const li = sel || onLi;
+    const li = sel;
     items.forEach(x => x.classList.toggle('sel', x === sel));
     gnb.classList.toggle('picking', !!sel);
     if (!li) { bar.style.opacity = 0; return; }
