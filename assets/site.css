@@ -507,3 +507,13 @@ ol{margin:0;padding:0;list-style:none}
   clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
 @media(max-width:640px){.slide .shape.map{width:84px;max-width:none}.join{grid-template-columns:minmax(0,1fr) 110px;gap:14px}}
 .slide .shape{display:block}.slide .shape>img{display:block;width:100%;height:100%;max-width:none}
+
+/* 하위메뉴 묶음(예: 대학생대회 > 전국 / 각 U별) */
+.sub .grp-t{display:block;padding:10px 22px 4px;font-size:15px;color:var(--ink-2)}
+.sub .grp ul a{padding:7px 22px 7px 36px;font-size:14.5px}
+.sub .grp ul li:last-child a{padding-bottom:10px}
+.drawer .grp-t{display:block;padding:9px 0 2px;font-size:16px;color:var(--ink-2)}
+.drawer .grp ul{padding:0 0 4px 14px}
+.drawer .grp ul a{font-size:15px;padding:7px 0}
+.map .grp-t{display:block;padding:3px 0;font-size:13px;color:rgba(255,255,255,.72)}
+.map a.kid{padding-left:10px;font-size:12.5px}
