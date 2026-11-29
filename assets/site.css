@@ -517,3 +517,27 @@ ol{margin:0;padding:0;list-style:none}
 .drawer .grp ul a{font-size:15px;padding:7px 0}
 .map .grp-t{display:block;padding:3px 0;font-size:13px;color:rgba(255,255,255,.72)}
 .map a.kid{padding-left:10px;font-size:12.5px}
+
+/* ===== 메인 역동성: 첫 화면 등장 · 배너 진행 막대 ===== */
+.hero.enter h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero.enter h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.08s + var(--i) * .09s)}
+.hero.enter .ko{opacity:0;transform:translateY(14px);animation:fadeup .7s cubic-bezier(.2,.8,.2,1) .55s forwards}
+.hero.enter .three span{opacity:0;transform:translateX(-18px);animation:slotin .55s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(.85s + var(--i) * .14s)}
+.hero.enter .slider{opacity:0;transform:translateX(26px);animation:slidein .9s cubic-bezier(.2,.8,.2,1) .35s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes fadeup{to{opacity:1;transform:none}}
+@keyframes slotin{0%{opacity:0;transform:translateX(-18px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes slidein{to{opacity:1;transform:none}}
+/* 진행 막대: 지금 배너의 막대가 다음 배너까지 차오름 */
+.dots i{position:relative;overflow:hidden}
+.dots i.on{background:rgba(255,255,255,.35)}
+.dots i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots i.on::after{transform:scaleX(1)}
+.dots i.on.run::after{transform:scaleX(0);animation:fill 6.5s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+/* 배너가 바뀔 때 그림이 천천히 살짝 확대 */
+.slide .shape{overflow:hidden}
+.slide .shape>img,.slide .shape>svg{transform-origin:50% 60%}
+.slide.on .shape>img,.slide.on .shape>svg{animation:breathe 7s ease-out forwards}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.slide.on .shape>img,.slide.on .shape>svg{animation:none}}

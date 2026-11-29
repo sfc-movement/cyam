@@ -12,14 +12,35 @@ const SHAPE='<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0H100V5
 const slides=document.getElementById('slides'), dots=document.getElementById('dots');
 slides.innerHTML=SLIDES.map((s,i)=>`<article class="slide" aria-label="${i+1} / ${SLIDES.length}"><span class="shape${s.photo?' photo':''}${s.map?' map':''}${s.img&&!s.photo&&s.img.includes('cover')?' doc':''}" aria-hidden="true">${s.img?`<img src="${esc(s.img)}" alt="">`:SHAPE}</span><h2>${esc(s.t)}</h2><p>${esc(s.p)}</p><a class="go piece" href="${esc(s.href)}">${esc(s.go)}</a></article>`).join('');
 dots.innerHTML=SLIDES.map(()=>'<i></i>').join('');
-let cur=0;
-const go=n=>{cur=(n+SLIDES.length)%SLIDES.length;slides.scrollTo({left:slides.children[cur].offsetLeft-slides.offsetLeft,behavior:'smooth'})};
-const mark=()=>{const w=slides.clientWidth+14;cur=Math.round(slides.scrollLeft/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))};
+let cur=-1;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=6500;
+const slider=slides.closest('.slider');
+const go=n=>{n=(n+SLIDES.length)%SLIDES.length;slides.scrollTo({left:slides.children[n].offsetLeft-slides.offsetLeft,behavior:'smooth'})};
+// 자동 넘김: 진행 막대가 다 차면 다음 배너. 마우스를 올리면 멈추고, 손가락·마우스로 만지면 자동 넘김 종료
+let autoOn=!RM, hold=false, t;
+const arm=()=>{clearTimeout(t);const d=dots.children[cur];if(!d)return;
+  [...dots.children].forEach(x=>x.classList.remove('run'));
+  if(autoOn&&!hold){void d.offsetWidth;d.classList.add('run');t=setTimeout(()=>go(cur+1),DUR)}
+  dots.classList.toggle('still',!autoOn)};
+const mark=()=>{const w=slides.clientWidth+14,n=Math.round(slides.scrollLeft/w);if(n===cur)return;cur=n;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  [...slides.children].forEach((s,i)=>s.classList.toggle('on',i===cur));arm()};
 slides.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 slides.tabIndex=0;slides.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?null:setInterval(()=>go(cur+1),6500);
-slides.addEventListener('pointerdown',()=>{clearInterval(auto);auto=null});
+slider.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;arm()}});
+slider.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hold=false;arm()}});
+slides.addEventListener('pointerdown',()=>{autoOn=false;arm()});
+document.addEventListener('visibilitychange',()=>{hold=document.hidden;arm()});
+
+// 첫 화면 등장: 제목 단어가 아래에서 올라오고, 세 조각이 차례로 끼워짐
+const hero=document.querySelector('.hero');
+if(hero&&!RM){
+  const h1=hero.querySelector('h1');
+  h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+  hero.querySelectorAll('.three span').forEach((s,i)=>s.style.setProperty('--i',i));
+  hero.classList.add('enter');
+}
 
 // 바로가기
 const QUICK=[
