@@ -56,9 +56,9 @@ document.getElementById('quick').innerHTML=QUICK.map(q=>`<li>${q.href?`<a href="
 // 소식판 (예시 배치)
 const NEWS={
   '소식':[
+    ...(window.POSTS||[]),
     {c:'영역사역',t:'환경영역 11월 책모임 스케치',d:'2026.11',href:F+'environment/'},
     {c:'영역사역',t:'2026 선교영역×통일영역 연합 컨퍼런스',d:'2026.11',href:F},
-    {c:'대학사역포럼',t:'2026 가을 대학사역포럼 — 매력적인 공동체 만들기',d:'2026.11.20',href:'forum-2026-fall.html'},
     {c:'대학사역',t:'대학생대회 현황 안내',d:'2026',href:'https://hanrimrnf-star.github.io/sfc-winter/'}
   ],
   '자료':[

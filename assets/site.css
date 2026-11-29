@@ -541,3 +541,17 @@ ol{margin:0;padding:0;list-style:none}
 .slide.on .shape>img,.slide.on .shape>svg{animation:breathe 7s ease-out forwards}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){.slide.on .shape>img,.slide.on .shape>svg{animation:none}}
+
+/* 게시판 상단 · 글쓰기 */
+.board-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:36px}
+.board-top p{font-size:16px;color:var(--ink-2);max-width:42em}
+.write{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font:700 14.5px var(--sans);color:var(--ink-2);background:var(--card)}
+.write:hover{border-color:var(--blue);color:var(--blue)}
+.write .ico{stroke-width:1.5}
+.bcard-noimg{display:block;background:var(--soft);aspect-ratio:4/3}
+.empty{padding:40px 0;color:var(--ink-2)}
+.ov-solo{grid-template-columns:minmax(0,1fr)}
+.dls{display:grid;gap:10px;margin-top:40px}
+.dls .dl{margin-top:0}
+.ses .t a,.close a,.lede a{text-decoration:underline;text-underline-offset:3px}
+.close p a{color:#fff}

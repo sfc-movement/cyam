@@ -1,0 +1,138 @@
+# 대학청년사역부 홈페이지 관리자 '글쓰기' 화면 설정 (Sveltia CMS)
+# 로그인: 'Sign in with Token' → GitHub 토큰 붙여 넣기
+backend:
+  name: github
+  repo: sfc-movement/cyam
+  branch: main
+  commit_messages:
+    create: "글쓰기: {{slug}} 새 글"
+    update: "글 수정: {{slug}}"
+    delete: "글 삭제: {{slug}}"
+    uploadMedia: "파일 올리기: {{path}}"
+    deleteMedia: "파일 삭제: {{path}}"
+
+site_url: https://sfc-movement.github.io/cyam/
+display_url: https://sfc-movement.github.io/cyam/
+
+# 올린 사진·파일이 저장되는 곳
+media_folder: assets/uploads
+public_folder: /cyam/assets/uploads
+
+collections:
+  - name: forum
+    label: 대학사역포럼
+    label_singular: 포럼 글
+    description: 포럼 스케치를 씁니다. 저장하면 1~2분 뒤 홈페이지 게시판과 홈 소식판에 올라갑니다.
+    folder: content/forum
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title]
+    preview_path: "forum-{{slug}}.html"
+    fields:
+      - { name: title, label: 제목, widget: string, hint: "예: 2027 봄 대학사역포럼" }
+      - name: slug
+        label: 주소 이름(영문)
+        widget: string
+        pattern: ['^[a-z0-9-]+$', '영문 소문자·숫자·하이픈(-)만 쓸 수 있어요']
+        hint: "주소 끝에 붙어요. 예: 2027-spring → forum-2027-spring.html. 한 번 정하면 바꾸지 않는 게 좋아요."
+      - { name: category, label: 분류, widget: select, options: [포럼 스케치, 포럼 안내, 자료 공유], default: 포럼 스케치 }
+      - { name: date, label: 날짜, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: "게시판 정렬과 홈 소식판에 쓰여요" }
+      - { name: when, label: 일시(보이는 글), widget: string, required: false, hint: "예: 2027.5.20(목) 오후 2시–5시. 비우면 날짜가 쓰여요" }
+      - { name: place, label: 장소, widget: string, required: false }
+      - { name: host, label: 주최, widget: string, required: false, default: "학생신앙운동 대학청년사역부 · 대학사역위원회" }
+      - { name: thumbnail, label: 목록 사진, widget: image, required: false, hint: "게시판 목록에 보이는 대표 사진(가로 사진 추천)" }
+      - { name: thumbnail_alt, label: 목록 사진 설명, widget: string, required: false }
+      - { name: summary, label: 목록 요약, widget: text, required: false, hint: "게시판 목록에 보이는 한두 문장" }
+      - { name: cover, label: 표지 그림, widget: image, required: false, hint: "자료집 표지나 포스터(세로 그림). 없으면 비워 두세요" }
+      - { name: cover_alt, label: 표지 그림 설명, widget: string, required: false }
+      - { name: theme_title, label: 주제, widget: string, required: false }
+      - { name: theme_sub, label: 부제, widget: string, required: false }
+      - { name: lede, label: 개요 한 문단, widget: text, required: false }
+
+      - { name: program_title, label: 프로그램 제목, widget: string, required: false, default: 프로그램 순서 }
+      - name: program
+        label: 프로그램
+        label_singular: 순서
+        widget: list
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - { name: name, label: 순서 이름, widget: string }
+          - { name: note, label: 발표자·메모, widget: string, required: false }
+          - { name: skipped, label: 진행하지 못함, widget: boolean, default: false, required: false }
+
+      - { name: sessions_title, label: 스케치 제목, widget: string, required: false, default: 사역 스케치 }
+      - name: sessions
+        label: 스케치(순서별 글)
+        label_singular: 순서별 글
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { name: title, label: 제목, widget: string }
+          - { name: byline, label: 발표자 줄, widget: string, required: false, hint: "예: 주제 발제 · 홍길동 간사(○○지부)" }
+          - { name: group, label: 묶음 제목, widget: string, required: false, hint: "여기부터 새 묶음이 시작될 때만. 예: 현장 발제" }
+          - { name: half, label: 반 칸으로(두 개씩 나란히), widget: boolean, default: false, required: false }
+          - name: photos
+            label: 사진(1~2장)
+            label_singular: 사진
+            widget: list
+            required: false
+            fields:
+              - { name: image, label: 사진, widget: image }
+              - { name: alt, label: 사진 설명, widget: string, required: false }
+          - { name: body, label: 본문, widget: markdown, required: false, buttons: [bold, link], editor_components: [] }
+          - name: points
+            label: 핵심 내용(목록)
+            label_singular: 항목
+            widget: list
+            required: false
+            field: { name: point, label: 항목, widget: string, hint: "**굵게** 쓸 수 있어요" }
+          - { name: quote, label: 인상적인 한 줄, widget: string, required: false }
+          - { name: after, label: 덧붙이는 글, widget: markdown, required: false, buttons: [bold, link], editor_components: [] }
+
+      - { name: questions_title, label: 질문 제목, widget: string, required: false, default: 나눔 질문 }
+      - { name: questions_intro, label: 질문 안내, widget: text, required: false }
+      - name: questions
+        label: 질문
+        label_singular: 질문
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { name: title, label: 질문 제목, widget: string }
+          - { name: text, label: 질문 내용, widget: string }
+
+      - { name: closing_title, label: 마무리 제목, widget: string, required: false, default: 마치며 }
+      - { name: closing, label: 마무리 글, widget: markdown, required: false, buttons: [bold, link], editor_components: [] }
+
+      - { name: gallery_title, label: 사진 모음 제목, widget: string, required: false, default: 현장 사진 }
+      - name: gallery
+        label: 사진 모음
+        label_singular: 사진
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: 사진, widget: image }
+          - { name: alt, label: 사진 설명, widget: string, required: false }
+
+      - name: files
+        label: 내려받기 파일
+        label_singular: 파일
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { name: file, label: 파일, widget: file }
+          - { name: label, label: 버튼 글자, widget: string, default: 자료 받기 }
+          - { name: desc, label: 파일 설명, widget: string, required: false, hint: "예: 자료집 · PDF 24쪽 · 1.8MB" }
+          - { name: download_name, label: 저장될 파일 이름, widget: string, required: false, hint: "예: 2027년_봄_대학사역포럼_자료집.pdf" }
+
+      - { name: ai_notice, label: AI 활용 고지 붙이기, widget: boolean, default: false, required: false }
+      - { name: ai_text, label: AI 활용 고지 문구, widget: text, required: false, hint: "비우면 기본 문구가 들어가요" }
+      - { name: draft, label: 임시 저장(게시 안 함), widget: boolean, default: false, required: false }

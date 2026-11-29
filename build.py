@@ -1,22 +1,62 @@
-"""src/ 조각을 합쳐 루트의 index.html, about.html 을 만든다. python3 build.py"""
-import pathlib, re, hashlib
-R=pathlib.Path(__file__).parent; S=R/'src'
-lnb_univ=(S/'_lnb_univ.html').read_text()
-logo=(S/'logo.svg').read_text(); wm=(S/'wm.svg').read_text()
-header=(S/'_header.html').read_text().replace('__LOGO__',logo)
-footer=(S/'_footer.html').read_text().replace('__WM__',wm).replace('__LOGO__',logo)
-PAGES=[
- ('index.html','Campus &amp; Young Adult Ministries','SFC 대학청년사역부 — 캠퍼스와 교회, 삶의 모든 영역에서 펼쳐가는 학생신앙운동','',S/'_home_main.html',['assets/home.js']),
- ('about.html','대학청년사역부 소개 · Campus &amp; Young Adult Ministries','대학청년사역부는 SFC의 대학생 및 교회 대학청년부 사역 전반에 관한 정책을 수립하고 사역을 총괄하는 부서입니다.','대학청년사역부',S/'about.html',[]),
- ('people.html','섬기는 사람들 · Campus &amp; Young Adult Ministries','SFC 대학청년사역부를 섬기는 간사들을 소개합니다.','대학청년사역부',S/'people.html',['assets/people.js']),
- ('committee.html','대학사역위원회 · Campus &amp; Young Adult Ministries','전국 대학사역 현장의 목소리를 모아 SFC 대학사역의 방향을 함께 정합니다.','대학사역',S/'committee.html',[]),
- ('forum.html','대학사역포럼 · Campus &amp; Young Adult Ministries','시대적 변화와 대학생들의 삶과 문화를 이해하고, 대학사역의 방향과 전략을 함께 모색합니다.','대학사역',S/'forum.html',[]),
- ('forum-2026-fall.html','2026 가을 대학사역포럼 · Campus &amp; Young Adult Ministries','매력적인 공동체 만들기 — 지난 주 온 친구는 왜 다시 안 올까? 2026 가을 대학사역포럼 스케치','대학사역',S/'forum-2026-fall.html',[]),
-]
-def ver(f): return hashlib.md5((R/f).read_bytes()).hexdigest()[:8]
-for out,title,desc,menu,main,js in PAGES:
-    scripts=''.join(f'<script src="{j}?v={ver(j)}"></script>\n' for j in ['assets/site.js',*js])
-    html=f'''<!DOCTYPE html>
+"""사이트 생성기. python3 build.py
+
+1) src/ 조각을 합쳐 루트의 고정 페이지(index.html, about.html …)를 만든다.
+2) content/forum/*.json (관리자 '글쓰기' 화면에서 저장한 글)로
+   - 게시글 페이지 forum-<slug>.html
+   - 게시판 목록 forum.html
+   - 홈 소식판용 assets/posts.js
+   를 만든다.
+GitHub Actions(.github/workflows/build.yml)가 저장할 때마다 자동으로 실행한다.
+"""
+import pathlib, re, hashlib, json, html
+
+R = pathlib.Path(__file__).parent
+S = R / 'src'
+SITE = 'Campus &amp; Young Adult Ministries'
+
+try:
+    import markdown as _md
+    def md(text):
+        return _md.markdown(text or '', extensions=['nl2br'])
+except ImportError:  # 간이 변환(굵게·링크·문단)
+    def md(text):
+        out = []
+        for para in re.split(r'\n\s*\n', (text or '').strip()):
+            p = html.escape(para)
+            p = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', p)
+            p = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', p)
+            out.append('<p>' + p.replace('\n', '<br>') + '</p>')
+        return '\n'.join(out)
+
+def md_inline(text):
+    s = md(text).strip()
+    return re.sub(r'^<p>(.*)</p>$', r'\1', s, flags=re.S)
+
+def md_paras(text, cls):
+    return md(text).replace('<p>', f'<p class="{cls}">') if (text or '').strip() else ''
+
+e = lambda s: html.escape(str(s or ''), quote=True)
+
+def ver(f):
+    return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
+
+lnb_univ = (S / '_lnb_univ.html').read_text()
+logo = (S / 'logo.svg').read_text(); wm = (S / 'wm.svg').read_text()
+header = (S / '_header.html').read_text().replace('__LOGO__', logo)
+footer = (S / '_footer.html').read_text().replace('__WM__', wm).replace('__LOGO__', logo)
+
+ARR = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+ARL = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>'
+DOWN = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10"/></svg>'
+WEEK = '월화수목금토일'
+OFF = ' class="off"'
+
+def page(out, title, desc, menu, main, js=(), og_image=''):
+    scripts = ''.join(f'<script src="{j}?v={ver(j)}"></script>\n' for j in ['assets/site.js', *js])
+    main = main.replace('__LNB__', re.sub(r'__CUR_(\w+)__',
+        lambda m: ' aria-current="page"' if out.startswith(m.group(1)) else '', lnb_univ))
+    og = f'\n<meta property="og:image" content="{e(og_image)}">' if og_image else ''
+    (R / out).write_text(f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -24,14 +64,231 @@ for out,title,desc,menu,main,js in PAGES:
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<meta property="og:description" content="{desc}">{og}
 <link rel="stylesheet" href="assets/site.css?v={ver('assets/site.css')}">
 </head>
 <body data-menu="{menu}">
 {header}
-{main.read_text().replace('__LNB__',re.sub(r'__CUR_(\w+)__',lambda m:' aria-current="page"' if out.startswith(m.group(1)) else '',lnb_univ))}
+{main}
 {footer}
 {scripts}</body>
 </html>
-'''
-    (R/out).write_text(html); print('built',out)
+''')
+    print('built', out)
+
+# ── 게시글 ──────────────────────────────────────────────
+def rel(v):
+    """글쓰기 화면이 저장한 '/cyam/assets/…' 경로를 페이지 기준 상대 경로로."""
+    if isinstance(v, dict): return {k: rel(x) for k, x in v.items()}
+    if isinstance(v, list): return [rel(x) for x in v]
+    if isinstance(v, str):
+        v = re.sub(r'\(/cyam/', '(', v)
+        return v[len('/cyam/'):] if v.startswith('/cyam/') else v
+    return v
+
+def load_posts():
+    posts = []
+    for f in sorted((R / 'content' / 'forum').glob('*.json')):
+        d = rel(json.loads(f.read_text()))
+        if d.get('draft'):
+            continue
+        d['slug'] = re.sub(r'[^a-z0-9-]+', '-', (d.get('slug') or f.stem).lower()).strip('-') or f.stem
+        d['href'] = f"forum-{d['slug']}.html"
+        posts.append(d)
+    posts.sort(key=lambda d: str(d.get('date', '')), reverse=True)
+    return posts
+
+def fmt_date(d, week=False):
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})', str(d or ''))
+    if not m:
+        return e(d)
+    s = f'{m[1]}.{m[2]}.{m[3]}'
+    if week:
+        import datetime
+        s += f'({WEEK[datetime.date(int(m[1]), int(m[2]), int(m[3])).weekday()]})'
+    return s
+
+def small(t):
+    return f'<small>{e(t)}</small>' if t else ''
+
+def render_session(s):
+    photos = [p for p in (s.get('photos') or []) if p.get('image')]
+    if photos:
+        cls = ' two' if len(photos) > 1 and not s.get('half') else ''
+        imgs = ''.join(f'<img src="{e(p["image"])}" alt="{e(p.get("alt"))}" loading="lazy">'
+                       for p in (photos[:2] if not s.get('half') else photos[:1]))
+        ph = f'<div class="ses-photo{cls}">{imgs}</div>'
+    elif s.get('half'):
+        ph = f'<div class="ses-photo"><div class="nophoto">{e(s.get("title"))}</div></div>'
+    else:
+        ph = ''
+    pts = ''.join(f'<li><span>{md_inline(p)}</span></li>' for p in (s.get('points') or []) if str(p).strip())
+    return f'''<section class="ses">
+      {ph}
+      <div class="ses-b">
+        <h3>{e(s.get("title"))}</h3>
+        {f'<p class="by">{e(s["byline"])}</p>' if s.get("byline") else ''}
+        {md_paras(s.get("body"), "t")}
+        {f'<ul class="pts">{pts}</ul>' if pts else ''}
+        {f'<p class="quote">{e(s["quote"])}</p>' if s.get("quote") else ''}
+        {md_paras(s.get("after"), "t")}
+      </div>
+    </section>'''
+
+def render_post(d):
+    meta = ''.join(f'<span>{e(x)}</span>' for x in [d.get('when') or fmt_date(d.get('date'), True), d.get('place')] if x)
+    facts = ''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in
+                    [('일시', d.get('when') or fmt_date(d.get('date'), True)), ('장소', d.get('place')), ('주최', d.get('host'))] if v)
+    theme = ''
+    sub = f'<span>{e(d["theme_sub"])}</span>' if d.get('theme_sub') else ''
+    if d.get('theme_title'):
+        theme = f'<div class="theme"><b>{e(d["theme_title"])}</b>{sub}</div>'
+    ov_right = f'''<div>
+        {theme}
+        {f'<p class="lede">{md_inline(d["lede"])}</p>' if d.get('lede') else ''}
+        {f'<dl class="facts">{facts}</dl>' if facts else ''}
+      </div>'''
+    if d.get('cover'):
+        ov = f'''<section class="ov" aria-label="개요">
+      <figure class="ov-cover" style="margin:0"><img src="{e(d["cover"])}" alt="{e(d.get("cover_alt") or d.get("title"))}"></figure>
+      {ov_right}
+    </section>'''
+    else:
+        ov = f'<section class="ov ov-solo" aria-label="개요">{ov_right}</section>'
+
+    prog = ''
+    if d.get('program'):
+        items = ''.join(
+            f'<li{OFF if p.get("skipped") else ""}><span>{e(p.get("name"))}'
+            f'{small(p.get("note"))}</span></li>'
+            for p in d['program'])
+        prog = f'<h2 class="sh">{e(d.get("program_title") or "프로그램 순서")}</h2>\n    <ol class="prog flat">{items}</ol>'
+
+    ses_html, half_buf = [], []
+    def flush():
+        if half_buf:
+            ses_html.append('<div class="field">' + ''.join(half_buf) + '</div>')
+            half_buf.clear()
+    for s in d.get('sessions') or []:
+        if s.get('group'):
+            flush()
+            ses_html.append(f'<h3 class="sh" style="margin-top:40px">{e(s["group"])}</h3>')
+        if s.get('half'):
+            half_buf.append(render_session(s))
+        else:
+            flush(); ses_html.append(render_session(s))
+    flush()
+    sessions = (f'<h2 class="sh">{e(d.get("sessions_title") or "사역 스케치")}</h2>\n' + '\n'.join(ses_html)) if ses_html else ''
+
+    qs = ''
+    if d.get('questions'):
+        li = ''.join(f'<li><b class="n">{i}</b><div><h4>{e(q.get("title"))}</h4><p>{e(q.get("text"))}</p></div></li>'
+                     for i, q in enumerate(d['questions'], 1))
+        intro = f'<p style="margin:-6px 0 14px;font-size:16px;color:var(--ink-2)">{e(d["questions_intro"])}</p>' if d.get('questions_intro') else ''
+        qs = f'<h2 class="sh">{e(d.get("questions_title") or "나눔 질문")}</h2>{intro}<ol class="qs">{li}</ol>'
+
+    closing = ''
+    if (d.get('closing') or '').strip():
+        closing = f'<h2 class="sh">{e(d.get("closing_title") or "마치며")}</h2><div class="close">{md(d["closing"])}</div>'
+
+    gal = ''
+    pics = [g for g in (d.get('gallery') or []) if g.get('image')]
+    if pics:
+        figs = ''.join(f'<figure><img src="{e(g["image"])}" alt="{e(g.get("alt"))}"></figure>' for g in pics)
+        gal = f'''<h2 class="sh">{e(d.get("gallery_title") or "현장 사진")}</h2>
+    <div class="gal">
+      <div class="gal-track" id="gal" tabindex="0" aria-label="사진 모음">{figs}</div>
+      <div class="gal-ctrl"><button id="gp" aria-label="이전 사진">{ARL}</button><button id="gn" aria-label="다음 사진">{ARR}</button></div>
+    </div>'''
+
+    files = ''.join(
+        f'''<a class="dl piece" href="{e(f["file"])}" download="{e(f.get("download_name") or f["file"].split("/")[-1])}" target="_blank" rel="noopener">
+      {DOWN}<span><b>{e(f.get("label") or "자료 받기")}</b>{small(f.get("desc"))}</span>
+    </a>''' for f in (d.get('files') or []) if f.get('file'))
+    if files:
+        files = f'<div class="dls">{files}</div>'
+
+    ai = ''
+    if d.get('ai_notice'):
+        txt = d.get('ai_text') or '이 글은 생성형 AI(Claude)를 활용해 요약·정리했습니다. 요약 과정에서 발표자의 의도와 다르게 표현된 부분이 있을 수 있습니다.'
+        ai = f'<aside class="ai-note" aria-label="AI 활용 고지"><b>AI 활용 고지</b>{md(txt)}</aside>'
+
+    script = '''<script>
+{const g=document.getElementById('gal');if(g){const step=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}}
+</script>''' if gal else ''
+
+    return f'''<main>
+  <section class="sub-hero">
+    <div class="in">
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>›</span><span>대학사역</span><span>›</span><a href="forum.html">대학사역포럼</a></nav>
+      <h1>대학사역포럼</h1>
+__LNB__
+    </div>
+  </section>
+
+  <article class="in"><div class="post">
+    <header class="post-head">
+      <h1>{e(d.get("title"))}</h1>
+      <div class="bmeta"><span class="bchip piece">{e(d.get("category") or "포럼 스케치")}</span>{meta}</div>
+    </header>
+    {ov}
+    {prog}
+    {sessions}
+    {qs}
+    {closing}
+    {gal}
+    {files}
+    {ai}
+    <a class="back piece" href="forum.html">{ARL}대학사역포럼 목록</a>
+  </div></article>
+</main>
+{script}'''
+
+def render_list(posts):
+    if not posts:
+        return '<p class="empty">아직 올린 글이 없습니다.</p>'
+    cards = []
+    for d in posts:
+        thumb = d.get('thumbnail') or d.get('cover') or ''
+        img = f'<img src="{e(thumb)}" alt="{e(d.get("thumbnail_alt") or d.get("title"))}" loading="lazy">' if thumb else '<span class="bcard-noimg" aria-hidden="true"></span>'
+        place = (d.get('place') or '').split(' ')[0]
+        cards.append(f'''<a class="bcard" href="{d["href"]}">
+        {img}
+        <div class="bcard-b">
+          <div class="bmeta"><span class="bchip piece">{e(d.get("category") or "포럼 스케치")}</span><span>{fmt_date(d.get("date"), True)}</span>{f"<span>{e(place)}</span>" if place else ""}</div>
+          <h2>{e(d.get("title"))}</h2>
+          {f'<p>{e(d["summary"])}</p>' if d.get("summary") else ''}
+          <span class="more">글 보기{ARR}</span>
+        </div>
+      </a>''')
+    return '\n      '.join(cards)
+
+# ── 실행 ────────────────────────────────────────────────
+posts = load_posts()
+
+(R / 'assets' / 'posts.js').write_text(
+    '/* build.py 가 content/forum 에서 자동 생성. 직접 고치지 않는다. */\nwindow.POSTS=' +
+    json.dumps([{'c': '대학사역포럼', 't': d.get('title'), 'd': fmt_date(d.get('date')), 'href': d['href']} for d in posts],
+               ensure_ascii=False) + ';\n')
+
+PAGES = [
+ ('index.html', SITE, 'SFC 대학청년사역부 — 캠퍼스와 교회, 삶의 모든 영역에서 펼쳐가는 학생신앙운동', '', S/'_home_main.html', ['assets/posts.js', 'assets/home.js']),
+ ('about.html', f'대학청년사역부 소개 · {SITE}', '대학청년사역부는 SFC의 대학생 및 교회 대학청년부 사역 전반에 관한 정책을 수립하고 사역을 총괄하는 부서입니다.', '대학청년사역부', S/'about.html', []),
+ ('people.html', f'섬기는 사람들 · {SITE}', 'SFC 대학청년사역부를 섬기는 간사들을 소개합니다.', '대학청년사역부', S/'people.html', ['assets/people.js']),
+ ('committee.html', f'대학사역위원회 · {SITE}', '전국 대학사역 현장의 목소리를 모아 SFC 대학사역의 방향을 함께 정합니다.', '대학사역', S/'committee.html', []),
+]
+for out, title, desc, menu, src, js in PAGES:
+    page(out, title, desc, menu, src.read_text(), js)
+
+page('forum.html', f'대학사역포럼 · {SITE}', '시대적 변화와 대학생들의 삶과 문화를 이해하고, 대학사역의 방향과 전략을 함께 모색합니다.',
+     '대학사역', (S/'forum.html').read_text().replace('__POSTLIST__', render_list(posts)))
+
+live = {d['href'] for d in posts}
+for old in R.glob('forum-*.html'):
+    if old.name not in live:
+        old.unlink(); print('removed', old.name)
+for d in posts:
+    page(d['href'], f'{e(d.get("title"))} · {SITE}', e(d.get('summary') or d.get('title')), '대학사역',
+         render_post(d), og_image=d.get('thumbnail') or '')

@@ -14,10 +14,18 @@
 | `assets/people.js` | 섬기는 사람들(PEOPLE) — 멤버 추가는 배열에 한 사람 분량 복사 |
 | `assets/site.css` | 전체 스타일 |
 | `assets/fonts/` | 서브셋 글꼴(KS X 1001 한글 2,350자 + 영문 + 사이트 사용 글자). 새 글자가 빠지면 원본으로 다시 서브셋 |
-| `build.py` | `src/` 를 합쳐 루트 `.html` 생성 |
+| `content/forum/*.json` | **대학사역포럼 글 데이터.** 관리자 '글쓰기' 화면(/admin)이 저장하는 곳. 직접 고쳐도 된다 |
+| `admin/` | 글쓰기 화면(Sveltia CMS) — `config.yml` 이 글 템플릿(필드) 정의 |
+| `assets/uploads/` | 글쓰기 화면에서 올린 사진·파일 |
+| `assets/posts.js` | 홈 소식판용 글 목록 — build.py 자동 생성 |
+| `tools/optimize_uploads.py` | 올린 사진이 600KB를 넘으면 1600px로 줄임 |
+| `.github/workflows/build.yml` | main 에 푸시되면 사진 줄이기 → build.py → 결과 커밋 |
+| `build.py` | `src/` 를 합쳐 고정 페이지 생성 + `content/forum` 으로 게시글·게시판·posts.js 생성 |
 
 작업 순서: `src/`·`assets/` 수정 → `python3 build.py` → 브라우저(390px·1440px) 확인 → 커밋·푸시(1~2분 뒤 반영).
 새 페이지는 `src/` 에 만들고 `build.py` 의 PAGES 목록에 추가한다.
+포럼 글(forum-*.html)과 forum.html 목록은 build.py 가 content/forum 에서 만든다 — src 에 따로 두지 않는다.
+글쓰기 로그인은 GitHub 토큰(Sign in with Token) 방식. 사용자가 늘면 Cloudflare 인증기(sveltia-cms-auth)를 붙이고 config.yml backend 에 base_url 추가.
 
 ## 합의된 원칙
 
