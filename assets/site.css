@@ -600,3 +600,8 @@ ol{margin:0;padding:0;list-style:none}
 .rcard ul{margin-top:12px;display:grid;gap:8px}
 .rcard li{display:flex;gap:10px;font-size:16.5px;line-height:1.8}
 .rcard li::before{content:"";flex:none;width:12px;height:8px;margin-top:.7em;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.rcard sup.fn{font:700 .68em var(--sans);color:var(--teal-d);margin-left:1px}
+.rcard .rnote{margin-top:18px;padding:14px 16px;background:var(--soft);border-radius:14px 0 0 14px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.rcard .rnote sup{font:700 .8em var(--sans);color:var(--teal-d);margin-right:3px}
+.rcard .rnote span{display:block;margin-top:6px;font:700 12.5px var(--sans)}
+.rcard .rnote+.rnote{margin-top:8px}
