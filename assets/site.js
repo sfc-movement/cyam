@@ -67,5 +67,9 @@ window.SITE = (() => {
     toast.textContent = `‘${a.dataset.soon}’ 페이지는 준비 중이에요`; toast.classList.add('show');
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200);
   });
+  // 영역협의체 홈페이지(field)로 가는 링크는 모두 새 창으로
+  const toField = a => { a.target = '_blank'; a.rel = 'noopener'; };
+  document.querySelectorAll(`a[href^="${F}"]`).forEach(toField);
+  document.addEventListener('click', e => { const a = e.target.closest(`a[href^="${F}"]`); if (a) toField(a); }, true);
   return {MENU, esc, link, row, J, F};
 })();
