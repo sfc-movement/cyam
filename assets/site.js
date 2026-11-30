@@ -67,9 +67,11 @@ window.SITE = (() => {
     toast.textContent = `‘${a.dataset.soon}’ 페이지는 준비 중이에요`; toast.classList.add('show');
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200);
   });
-  // 영역협의체 홈페이지(field)로 가는 링크는 모두 새 창으로
-  const toField = a => { a.target = '_blank'; a.rel = 'noopener'; };
-  document.querySelectorAll(`a[href^="${F}"]`).forEach(toField);
-  document.addEventListener('click', e => { const a = e.target.closest(`a[href^="${F}"]`); if (a) toField(a); }, true);
+  // 다른 사이트로 나가는 링크는 새 창으로: 영역협의체(field), 대학생대회 정보, 캠퍼스 찾기
+  const NEWWIN = [F, 'https://hanrimrnf-star.github.io/sfc-winter/', 'https://campus.sfc.or.kr/'];
+  const newSel = NEWWIN.map(u => `a[href^="${u}"]`).join(',');
+  const toNew = a => { a.target = '_blank'; a.rel = 'noopener'; };
+  document.querySelectorAll(newSel).forEach(toNew);
+  document.addEventListener('click', e => { const a = e.target.closest(newSel); if (a) toNew(a); }, true);
   return {MENU, esc, link, row, J, F};
 })();
