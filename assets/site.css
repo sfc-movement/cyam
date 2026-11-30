@@ -605,3 +605,18 @@ ol{margin:0;padding:0;list-style:none}
 .rcard .rnote sup{font:700 .8em var(--sans);color:var(--teal-d);margin-right:3px}
 .rcard .rnote span{display:block;margin-top:6px;font:700 12.5px var(--sans)}
 .rcard .rnote+.rnote{margin-top:8px}
+/* 학생사역자료: 글쓴이 사진·표기 (영역운동자료와 같은 원칙) */
+.rtile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.rtile-b{display:flex;flex-direction:column;gap:10px;height:100%}
+.rtile-ph,.rend-ph{display:block;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 6px 16px -8px rgba(16,34,74,.45)}
+.rtile-ph{width:64px;height:64px}
+.rtile-ph.mark,.rend-ph.mark{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--blue);padding:14px}
+.rtile-ph.mark svg,.rend-ph.mark svg{width:100%;height:auto}
+.rtile-by{font:700 14px var(--sans);color:var(--blue)}
+:root[data-theme=dark] .rtile-by{color:#9fe0ef}
+.rend{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:28px;padding:32px 24px}
+.rend-ph{width:96px;height:96px}
+.rend-sign{margin-top:14px!important;font:700 17px var(--title)!important;line-height:1.4!important}
+.rend-t{margin-top:4px!important;font-size:14.5px!important;color:var(--ink-2)}
+@media(max-width:640px){.rtile{gap:16px;padding:22px 20px}.rtile-ph{width:52px;height:52px}}
+.rlist{grid-template-columns:minmax(0,1fr);max-width:880px}

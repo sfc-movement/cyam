@@ -322,6 +322,11 @@ def load_res():
         d = json.loads(f.read_text()); d['href'] = f'res-{d["slug"]}.html'; out.append(d)
     return sorted(out, key=lambda d: d.get('order', 99))
 
+def res_face(d, size, cls):
+    if d.get('author_photo'):
+        return f'<img class="{cls}" src="{e(d["author_photo"])}" alt="" width="{size}" height="{size}" loading="lazy">'
+    return f'<span class="{cls} mark" aria-hidden="true">{logo}</span>'
+
 def render_res(d):
     chips = ''.join(f'<li><a href="#ch-{i}">{e(c["title"])}</a></li>' for i, c in enumerate(d['chapters'], 1))
     body = []
@@ -341,6 +346,11 @@ def render_res(d):
 {lab_hero(e(d['title']), [(LAB, None), ('학생사역자료', 'resources.html')], extra)}
   <div class="in rdeck">
 {chr(10).join(body)}
+    <footer class="rcard rend">
+      {res_face(d, 96, 'rend-ph')}
+      <p class="rend-sign">{e(d.get('author', ''))}</p>
+      <p class="rend-t">함께 읽어 주셔서 고맙습니다.</p>
+    </footer>
     <a class="back piece" href="resources.html">{ARL}학생사역자료 목록</a>
   </div>
 </main>'''
@@ -350,10 +360,14 @@ def render_res_list(items):
     for d in items:
         n = sum(len(c['cards']) for c in d['chapters'])
         cards.append(f'''<a class="rtile" href="{d['href']}">
+        {res_face(d, 64, 'rtile-ph')}
+        <div class="rtile-b">
         <span class="rmeta"><span class="bchip piece">{e(d.get('kind', '자료'))}</span><span>카드 {n}장</span></span>
         <h2>{e(d['title'])}</h2>
         <p>{e(d['summary'])}</p>
+        <span class="rtile-by">{e(d.get('author', ''))}</span>
         <span class="more">자료 보기{ARR}</span>
+        </div>
       </a>''')
     return f'''<main>
 {lab_hero('학생사역자료', [(LAB, None)])}
