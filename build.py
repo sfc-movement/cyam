@@ -369,34 +369,13 @@ def render_res_list(items):
         <span class="more">자료 보기{ARR}</span>
         </div>
       </a>''')
-    books = []
-    for b in load_books():
-        cov = (f'<img class="btile-cv" src="{e(rel(b["cover"]))}" alt="" width="66" height="90" loading="lazy">' if b.get('cover')
-               else f'<span class="btile-cv none" aria-hidden="true">{BOOK}</span>')
-        meta = ''.join(f'<span>{e(x)}</span>' for x in (b.get('target'), b.get('format')) if x)
-        books.append(f'''<a class="rtile btile" href="{e(b['url'])}" target="_blank" rel="noopener">
-        {cov}
-        <div class="rtile-b">
-        <span class="rmeta"><span class="bchip piece">교재</span>{meta}</span>
-        <h2>{e(b['title'])}</h2>
-        <p>{e(b.get('summary', ''))}</p>
-        <span class="more">드라이브에서 열기{ARR}</span>
-        </div>
-      </a>''')
-    book_sec = f'''
-    <h2 class="rsec" id="textbooks">교재</h2>
-    <p class="rsec-d">캠퍼스 현장에서 쓰는 교재입니다. 파일은 구글 드라이브에서 새 창으로 열립니다.</p>
-    <div class="rlist">
-      {chr(10).join('      ' + c for c in books).strip()}
-    </div>''' if books else ''
     return f'''<main>
 {lab_hero('학생사역자료', [(LAB, None)])}
   <div class="in">
     <p class="rlead">학생사역에 필요한 강의안과 자료들을 볼 수 있는 공간입니다.</p>
-    <h2 class="rsec" id="lectures">강의안</h2>
     <div class="rlist">
       {chr(10).join('      ' + c for c in cards).strip()}
-    </div>{book_sec}
+    </div>
   </div>
 </main>'''
 
@@ -414,3 +393,40 @@ for old in R.glob('res-*.html'):
         old.unlink(); print('removed', old.name)
 for d in res:
     page(d['href'], f'{e(d["title"])} · 학생사역자료 · {SITE}', e(d['summary']), LAB, render_res(d))
+
+
+# ── 대학사역 · 대학사역자료 (content/textbooks/*.json → 교재 카드, 파일은 구글 드라이브) ──
+def render_univ_res():
+    books = []
+    for b in load_books():
+        cov = (f'<img class="btile-cv" src="{e(rel(b["cover"]))}" alt="" width="66" height="90" loading="lazy">' if b.get('cover')
+               else f'<span class="btile-cv none" aria-hidden="true">{BOOK}</span>')
+        meta = ''.join(f'<span>{e(x)}</span>' for x in (b.get('target'), b.get('format')) if x)
+        maker = f'<span class="rtile-by">제작 · {e(b["maker"])}</span>' if b.get('maker') else ''
+        books.append(f'''<a class="rtile btile" href="{e(b['url'])}" target="_blank" rel="noopener">
+        {cov}
+        <div class="rtile-b">
+        <span class="rmeta"><span class="bchip piece">교재</span>{meta}</span>
+        <h2>{e(b['title'])}</h2>
+        <p>{e(b.get('summary', ''))}</p>
+        {maker}
+        <span class="more">드라이브에서 열기{ARR}</span>
+        </div>
+      </a>''')
+    return f'''<main>
+  <section class="sub-hero">
+    <div class="in">
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>›</span><span>대학사역</span></nav>
+      <h1>대학사역자료</h1>
+__LNB__
+    </div>
+  </section>
+  <div class="in">
+    <div class="board-top"><p>캠퍼스 현장에서 쓰는 교재와 자료입니다. 파일은 구글 드라이브에서 새 창으로 열립니다.</p><a class="write" href="admin/#/collections/textbooks/new" rel="nofollow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z M9.5 4l2.5 2.5"/></svg>교재 올리기</a></div>
+    <div class="rlist" id="textbooks">
+      {chr(10).join('      ' + c for c in books).strip() or '<p class="rsec-d">준비 중입니다.</p>'}
+    </div>
+  </div>
+</main>'''
+
+page('univ-resources.html', f'대학사역자료 · {SITE}', '캠퍼스 현장에서 쓰는 교재와 자료입니다.', '대학사역', render_univ_res())
