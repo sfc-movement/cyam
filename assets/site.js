@@ -67,8 +67,9 @@ window.SITE = (() => {
     toast.textContent = `‘${a.dataset.soon}’ 페이지는 준비 중이에요`; toast.classList.add('show');
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200);
   });
-  // 다른 사이트로 나가는 링크는 새 창으로: 영역협의체(field), 대학생대회 정보, 캠퍼스 찾기
-  const NEWWIN = [F, 'https://hanrimrnf-star.github.io/sfc-winter/', 'https://campus.sfc.or.kr/'];
+  // 다른 사이트로 나가는 링크는 새 창으로: 영역협의체(field), 대학생대회 정보, 캠퍼스 찾기, SFC 공식 채널(홈페이지·인스타·유튜브)
+  const NEWWIN = [F, 'https://hanrimrnf-star.github.io/sfc-winter/', 'https://campus.sfc.or.kr/',
+    'https://sfc.or.kr/', 'https://www.sfc.or.kr/', 'https://www.instagram.com/', 'https://www.youtube.com/'];
   const newSel = NEWWIN.map(u => `a[href^="${u}"]`).join(',');
   const toNew = a => { a.target = '_blank'; a.rel = 'noopener'; };
   document.querySelectorAll(newSel).forEach(toNew);
