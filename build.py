@@ -320,7 +320,7 @@ def load_res():
     out = []
     for f in sorted((R / 'content' / 'resources').glob('*.json')):
         d = json.loads(f.read_text()); d['href'] = f'res-{d["slug"]}.html'; out.append(d)
-    return sorted(out, key=lambda d: d.get('date', ''), reverse=True)
+    return sorted(out, key=lambda d: d.get('order', 99))
 
 def render_res(d):
     chips = ''.join(f'<li><a href="#ch-{i}">{e(c["title"])}</a></li>' for i, c in enumerate(d['chapters'], 1))

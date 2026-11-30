@@ -597,3 +597,6 @@ ol{margin:0;padding:0;list-style:none}
 .rlead{padding-top:48px;font:700 clamp(19px,2.2vw,24px)/1.5 var(--title);letter-spacing:-.015em;text-wrap:balance}
 .rlead+.rlist{padding-top:24px}
 @media(max-width:640px){.rlead{padding-top:32px}}
+.rcard ul{margin-top:12px;display:grid;gap:8px}
+.rcard li{display:flex;gap:10px;font-size:16.5px;line-height:1.8}
+.rcard li::before{content:"";flex:none;width:12px;height:8px;margin-top:.7em;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
