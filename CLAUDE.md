@@ -25,6 +25,7 @@
 작업 순서: `src/`·`assets/` 수정 → `python3 build.py` → 브라우저(390px·1440px) 확인 → 커밋·푸시(1~2분 뒤 반영).
 새 페이지는 `src/` 에 만들고 `build.py` 의 PAGES 목록에 추가한다.
 포럼 글(forum-*.html)과 forum.html 목록은 build.py 가 content/forum 에서 만든다 — src 에 따로 두지 않는다.
+글쓰기 화면은 `admin/index.html`에서 Sveltia CMS **5.1.0** 버전으로 고정(갑작스러운 업데이트로 화면이 깨지는 것 방지). 새 기능이 필요할 때만 버전 번호를 올리고 로그인·글쓰기를 확인할 것.
 글쓰기 로그인은 GitHub 토큰(Sign in with Token) 방식. 사용자가 늘면 Cloudflare 인증기(sveltia-cms-auth)를 붙이고 config.yml backend 에 base_url 추가.
 
 ## 합의된 원칙
