@@ -369,15 +369,42 @@ def render_res_list(items):
         <span class="more">자료 보기{ARR}</span>
         </div>
       </a>''')
+    books = []
+    for b in load_books():
+        cov = (f'<img class="btile-cv" src="{e(rel(b["cover"]))}" alt="" width="66" height="90" loading="lazy">' if b.get('cover')
+               else f'<span class="btile-cv none" aria-hidden="true">{BOOK}</span>')
+        meta = ''.join(f'<span>{e(x)}</span>' for x in (b.get('target'), b.get('format')) if x)
+        books.append(f'''<a class="rtile btile" href="{e(b['url'])}" target="_blank" rel="noopener">
+        {cov}
+        <div class="rtile-b">
+        <span class="rmeta"><span class="bchip piece">교재</span>{meta}</span>
+        <h2>{e(b['title'])}</h2>
+        <p>{e(b.get('summary', ''))}</p>
+        <span class="more">드라이브에서 열기{ARR}</span>
+        </div>
+      </a>''')
+    book_sec = f'''
+    <h2 class="rsec" id="textbooks">교재</h2>
+    <p class="rsec-d">캠퍼스 현장에서 쓰는 교재입니다. 파일은 구글 드라이브에서 새 창으로 열립니다.</p>
+    <div class="rlist">
+      {chr(10).join('      ' + c for c in books).strip()}
+    </div>''' if books else ''
     return f'''<main>
 {lab_hero('학생사역자료', [(LAB, None)])}
   <div class="in">
     <p class="rlead">학생사역에 필요한 강의안과 자료들을 볼 수 있는 공간입니다.</p>
+    <h2 class="rsec" id="lectures">강의안</h2>
     <div class="rlist">
       {chr(10).join('      ' + c for c in cards).strip()}
-    </div>
+    </div>{book_sec}
   </div>
 </main>'''
+
+BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 10.5h6"/></svg>'
+
+def load_books():
+    out = [json.loads(f.read_text()) for f in sorted((R / 'content' / 'textbooks').glob('*.json'))]
+    return sorted([b for b in out if b.get('title') and b.get('url')], key=lambda b: b.get('order', 99))
 
 res = load_res()
 page('resources.html', f'학생사역자료 · {SITE}', '학생사역에 필요한 강의안과 자료들을 볼 수 있는 공간입니다.', LAB, render_res_list(res))

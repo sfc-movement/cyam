@@ -620,3 +620,17 @@ ol{margin:0;padding:0;list-style:none}
 .rend-t{margin-top:4px!important;font-size:14.5px!important;color:var(--ink-2)}
 @media(max-width:640px){.rtile{gap:16px;padding:22px 20px}.rtile-ph{width:52px;height:52px}}
 .rlist{grid-template-columns:minmax(0,1fr);max-width:880px}
+/* 학생사역자료: 강의안 / 교재 갈래 */
+.rsec{margin-top:40px;font:700 clamp(20px,2.4vw,24px)/1.35 var(--title);display:flex;align-items:center;gap:12px}
+.rsec::before{content:"";flex:none;width:20px;height:13px;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.rsec+.rlist{padding-top:16px}
+.rsec-d{margin-top:8px;font-size:15.5px;color:var(--ink-2)}
+.rsec-d+.rlist{padding-top:16px}
+.rlist{padding-bottom:24px}
+.rlist:last-child{padding-bottom:80px}
+.btile-cv{display:block;width:66px;height:90px;object-fit:cover;border-radius:10px 0 0 10px;box-shadow:0 8px 18px -10px rgba(16,34,74,.5)}
+.btile-cv.none{display:grid;place-items:center;background:linear-gradient(160deg,var(--blue),#1b3a76);color:#fff;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.btile-cv.none svg{width:30px;height:30px}
+.btile .rmeta span+span::before{content:"·";margin-right:8px;color:var(--ink-2)}
+.btile .rmeta .bchip+span::before{content:none}
+@media(max-width:640px){.btile-cv{width:52px;height:72px}.btile-cv.none svg{width:24px;height:24px}}

@@ -15,6 +15,7 @@
 | `assets/site.css` | 전체 스타일 |
 | `assets/fonts/` | 서브셋 글꼴(KS X 1001 한글 2,350자 + 영문 + 사이트 사용 글자). 새 글자가 빠지면 원본으로 다시 서브셋 |
 | `content/forum/*.json` | **대학사역포럼 글 데이터.** 관리자 '글쓰기' 화면(/admin)이 저장하는 곳. 직접 고쳐도 된다 |
+| `content/textbooks/*.json` | **학생사역자료 > 교재.** 제목·소개·대상·형식·구글 드라이브 링크(url)·표지(cover). 관리자 화면 '교재'에서 추가. 파일 자체는 드라이브에 두고 사이트에는 올리지 않는다 |
 | `content/resources/*.json` | **학생사역연구소 > 학생사역자료.** 강의안을 장(chapters) > 카드(cards) 구조로 저장. build.py 가 resources.html 목록과 res-<slug>.html 카드 페이지를 만든다. 글쓴이 author 와 사진 author_photo(없으면 SFC 마크)를 목록 카드와 맨 끝 카드에 표시. 강의 원고는 날짜·장소·청중 호칭을 빼고 '자료' 문체로 다듬어 넣는다 |
 | `admin/` | 글쓰기 화면(Sveltia CMS) — `config.yml` 이 글 템플릿(필드) 정의 |
 | `assets/uploads/` | 글쓰기 화면에서 올린 사진·파일 |
