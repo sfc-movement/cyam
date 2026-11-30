@@ -555,3 +555,42 @@ ol{margin:0;padding:0;list-style:none}
 .dls .dl{margin-top:0}
 .ses .t a,.close a,.lede a{text-decoration:underline;text-underline-offset:3px}
 .close p a{color:#fff}
+
+/* ── 학생사역자료: 카드로 넘겨 읽는 자료 ── */
+.sub-hero .rsum{margin-top:14px;max-width:40em;font-size:17px;line-height:1.75;color:rgba(255,255,255,.88)}
+.sub-hero .rby{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font:700 14px var(--sans);color:rgba(255,255,255,.8)}
+.sub-hero .rby .piece{padding:5px 14px 5px 11px;background:var(--teal);color:#fff;font-size:13px;--c:8px}
+.rtoc{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.rtoc a{display:block;padding:7px 15px;border:1px solid rgba(255,255,255,.45);border-radius:99px;font:700 13.5px var(--sans);color:#fff;transition:background .2s}
+.rtoc a:hover{background:rgba(255,255,255,.16)}
+.rdeck{max-width:820px;padding-top:24px;padding-bottom:72px}
+.rchap{display:flex;align-items:center;gap:12px;margin:48px 2px 16px;font:700 clamp(21px,2.6vw,26px)/1.35 var(--title);letter-spacing:-.02em;scroll-margin-top:96px;text-wrap:balance}
+.rchap::before{content:"";flex:none;width:20px;height:13px;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.rcard{margin-top:14px;padding:28px 32px 30px;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:22px 0 0 22px;
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.rcard.key{background:linear-gradient(160deg,var(--card) 0%,var(--soft) 100%)}
+.rcard h3{font:700 clamp(19px,2.2vw,22px)/1.45 var(--title);letter-spacing:-.015em;text-wrap:balance}
+.rcard p{margin-top:12px;font-size:17px;line-height:1.9}
+.rcard mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--teal) 38%,transparent) 58%,color-mix(in srgb,var(--teal) 38%,transparent) 92%,transparent 92%);padding:0 2px}
+.rcard blockquote{margin:16px 0 0;padding:18px 22px;background:var(--soft);border-radius:16px 0 0 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.rcard blockquote p{margin:0;font:700 17px/1.7 var(--sans);color:var(--blue)}
+:root[data-theme=dark] .rcard blockquote p{color:#cfe2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rcard blockquote p{color:#cfe2ff}}
+.rcard blockquote cite{display:block;margin-top:6px;font:700 13px var(--sans);font-style:normal;color:var(--ink-2)}
+.rdeck .back{margin-top:40px}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding:32px 0 80px}
+.rtile{display:flex;flex-direction:column;gap:10px;padding:26px 28px;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:22px 0 0 22px;
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);transition:transform .3s var(--ease)}
+.rtile:hover{transform:translateY(-3px)}
+.rtile .rmeta{display:flex;align-items:center;gap:10px;font:700 13px var(--sans);color:var(--ink-2)}
+.rtile h2{font:700 24px/1.3 var(--title)}
+.rtile p{font-size:16px;color:var(--ink-2);line-height:1.75}
+.rtile .more{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font:700 14.5px var(--sans);color:var(--blue)}
+:root[data-theme=dark] .rtile .more{color:#9fe0ef}
+@media(max-width:640px){
+  .rcard{padding:22px 20px 24px;border-radius:18px 0 0 18px}
+  .rcard p{font-size:16px;line-height:1.85}
+  .rchap{margin-top:40px}
+  .sub-hero .rsum{font-size:15.5px}
+  .rlist{grid-template-columns:minmax(0,1fr)}
+}

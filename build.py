@@ -292,3 +292,87 @@ for old in R.glob('forum-*.html'):
 for d in posts:
     page(d['href'], f'{e(d.get("title"))} · {SITE}', e(d.get('summary') or d.get('title')), '대학사역',
          render_post(d), og_image=d.get('thumbnail') or '')
+
+# ── 학생사역연구소 · 학생사역자료 (content/resources/*.json → 카드 페이지) ──────
+LAB = '학생사역연구소'
+
+def lab_lnb(cur):
+    items = [('학생사역진', None), ('학생사역 연구', None), ('학생사역자료', 'resources.html')]
+    out = []
+    for t, href in items:
+        if href:
+            out.append(f'<a class="piece" href="{href}"{" aria-current=\"page\"" if cur == t else ""}>{t}</a>')
+        else:
+            out.append(f'<a class="piece soon" href="#" data-soon="{t}">{t}</a>')
+    return '      <nav class="lnb" aria-label="학생사역연구소 메뉴">\n        ' + '\n        '.join(out) + '\n      </nav>'
+
+def lab_hero(h1, crumbs, extra=''):
+    cr = ''.join(f'<span>›</span><a href="{h}">{t}</a>' if h else f'<span>›</span><span>{t}</span>' for t, h in crumbs)
+    return f'''  <section class="sub-hero">
+    <div class="in">
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a>{cr}</nav>
+      <h1>{h1}</h1>{extra}
+{lab_lnb('학생사역자료')}
+    </div>
+  </section>'''
+
+def load_res():
+    out = []
+    for f in sorted((R / 'content' / 'resources').glob('*.json')):
+        d = json.loads(f.read_text()); d['href'] = f'res-{d["slug"]}.html'; out.append(d)
+    return sorted(out, key=lambda d: d.get('date', ''), reverse=True)
+
+def render_res(d):
+    chips = ''.join(f'<li><a href="#ch-{i}">{e(c["title"])}</a></li>' for i, c in enumerate(d['chapters'], 1))
+    body = []
+    for i, ch in enumerate(d['chapters'], 1):
+        body.append(f'    <h2 class="rchap" id="ch-{i}">{e(ch["title"])}</h2>')
+        for c in ch['cards']:
+            body.append(f'''    <section class="rcard{' key' if c.get('key') else ''}">
+      <h3>{e(c['title'])}</h3>
+      {c['html']}
+    </section>''')
+    n = sum(len(c['cards']) for c in d['chapters'])
+    extra = f'''
+      <p class="rsum">{e(d['summary'])}</p>
+      <p class="rby"><span class="piece">{e(d.get('kind', '자료'))}</span>{e(d.get('author', ''))} · 카드 {n}장</p>
+      <ul class="rtoc">{chips}</ul>'''
+    return f'''<main>
+{lab_hero(e(d['title']), [(LAB, None), ('학생사역자료', 'resources.html')], extra)}
+  <div class="in rdeck">
+{chr(10).join(body)}
+    <a class="back piece" href="resources.html">{ARL}학생사역자료 목록</a>
+  </div>
+</main>'''
+
+def render_res_list(items):
+    cards = []
+    for d in items:
+        n = sum(len(c['cards']) for c in d['chapters'])
+        cards.append(f'''<a class="rtile" href="{d['href']}">
+        <span class="rmeta"><span class="bchip piece">{e(d.get('kind', '자료'))}</span><span>카드 {n}장</span></span>
+        <h2>{e(d['title'])}</h2>
+        <p>{e(d['summary'])}</p>
+        <span class="more">자료 보기{ARR}</span>
+      </a>''')
+    return f'''<main>
+{lab_hero('학생사역자료', [(LAB, None)])}
+  <div class="in">
+    <section class="intro">
+      <h2>현장에서 바로 쓰는 학생사역 자료</h2>
+      <p>학생사역연구소가 간사 교육과 현장 사역을 위해 정리한 자료를 카드로 넘겨 보며 읽을 수 있게 모았습니다.</p>
+    </section>
+    <div class="rlist">
+      {chr(10).join('      ' + c for c in cards).strip()}
+    </div>
+  </div>
+</main>'''
+
+res = load_res()
+page('resources.html', f'학생사역자료 · {SITE}', '학생사역연구소가 간사 교육과 현장 사역을 위해 정리한 자료입니다.', LAB, render_res_list(res))
+live_r = {d['href'] for d in res}
+for old in R.glob('res-*.html'):
+    if old.name not in live_r:
+        old.unlink(); print('removed', old.name)
+for d in res:
+    page(d['href'], f'{e(d["title"])} · 학생사역자료 · {SITE}', e(d['summary']), LAB, render_res(d))
