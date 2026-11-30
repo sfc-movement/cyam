@@ -594,3 +594,6 @@ ol{margin:0;padding:0;list-style:none}
   .sub-hero .rsum{font-size:15.5px}
   .rlist{grid-template-columns:minmax(0,1fr)}
 }
+.rlead{padding-top:48px;font:700 clamp(19px,2.2vw,24px)/1.5 var(--title);letter-spacing:-.015em;text-wrap:balance}
+.rlead+.rlist{padding-top:24px}
+@media(max-width:640px){.rlead{padding-top:32px}}

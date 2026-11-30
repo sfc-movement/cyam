@@ -358,10 +358,7 @@ def render_res_list(items):
     return f'''<main>
 {lab_hero('학생사역자료', [(LAB, None)])}
   <div class="in">
-    <section class="intro">
-      <h2>현장에서 바로 쓰는 학생사역 자료</h2>
-      <p>학생사역연구소가 간사 교육과 현장 사역을 위해 정리한 자료를 카드로 넘겨 보며 읽을 수 있게 모았습니다.</p>
-    </section>
+    <p class="rlead">학생사역에 필요한 강의안과 자료들을 볼 수 있는 공간입니다.</p>
     <div class="rlist">
       {chr(10).join('      ' + c for c in cards).strip()}
     </div>
@@ -369,7 +366,7 @@ def render_res_list(items):
 </main>'''
 
 res = load_res()
-page('resources.html', f'학생사역자료 · {SITE}', '학생사역연구소가 간사 교육과 현장 사역을 위해 정리한 자료입니다.', LAB, render_res_list(res))
+page('resources.html', f'학생사역자료 · {SITE}', '학생사역에 필요한 강의안과 자료들을 볼 수 있는 공간입니다.', LAB, render_res_list(res))
 live_r = {d['href'] for d in res}
 for old in R.glob('res-*.html'):
     if old.name not in live_r:
