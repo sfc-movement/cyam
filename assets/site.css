@@ -105,7 +105,7 @@ p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}
 .quick small{font-size:13px;color:var(--ink-2)}
 
 /* ── 섹션 공통 ── */
-.sec{padding:64px 0 0}
+.sec{padding-top:64px}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:20px}
 .head h2{display:flex;align-items:center;gap:10px;font:700 clamp(24px,2.6vw,30px)/1.25 var(--title);letter-spacing:-.01em}
 .head h2::before{content:"";width:20px;height:13px;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
