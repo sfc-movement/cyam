@@ -726,4 +726,9 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
 .hero h1.wmk .w,.hero h1.wmk .w>span{display:block}
 .foot-wmk{display:block;width:240px;max-width:100%;height:auto;opacity:.92}
 @media(max-width:1080px){.foot .in{gap:28px}}
-@media(max-width:640px){.hero h1.wmk{max-width:100%}.foot .wm{width:154px}.foot-wmk{width:216px}}
+@media(max-width:640px){
+  .hero h1.wmk{max-width:100%}
+  .foot-brand{flex-direction:row;align-items:center;gap:12px}
+  .foot .wm{width:112px;flex:none}
+  .foot-wmk{width:auto;flex:1;min-width:0;max-width:200px;padding-left:12px;border-left:1px solid rgba(255,255,255,.26)}
+}
