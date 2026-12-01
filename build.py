@@ -74,6 +74,7 @@ def page(out, title, desc, menu, main, js=(), og_image=''):
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#27509b">
+<link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="assets/site.css?v={ver('assets/site.css')}">
 </head>
 <body data-menu="{menu}">

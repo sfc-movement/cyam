@@ -3,21 +3,26 @@
  IDEA   : 캠퍼스 찾기의 로고 문법 — 한쪽은 둥글고 반대쪽은 45° 사선으로 잘린 조각.
  PICTURE: 블루 띠 위에 넘겨 보는 배너(대표 소식), 그 아래 다섯 갈래 사역 지도.
  COLOUR : 블루 #27509b 바탕, 틸 #4fa7bd 보조, 흰 카드. 밤에는 짙은 남색.
- TYPE/LAYOUT: 제목 GmarketSans, 본문 Paperlogy. PC는 메가메뉴, 모바일은 서랍 메뉴.
+ TYPE/LAYOUT: 페이지 큰 제목만 GmarketSans, 나머지는 Pretendard Variable(400/500/600/700). PC는 메가메뉴, 모바일은 서랍 메뉴.
 */
 @font-face{font-family:"GmarketSans";src:url("fonts/GmarketSansBold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;
   --blue:#27509b;--blue-d:#1b3b78;--teal:#4fa7bd;--teal-d:light-dark(#1f7185,#7fcde0);--link:light-dark(#27509b,#9cc0ff);--chip:#1f7185;
   --bg:light-dark(#f7f9fc,#0d1730);--card:light-dark(#fff,#16244a);--ink:light-dark(#10224a,#e8eefb);
   --ink-2:light-dark(#4b5a7a,#b3c0dc);--line:light-dark(#dfe6f1,#26386a);--soft:light-dark(#e9eff9,#1c2d5a);
-  --title:"GmarketSans","Paperlogy",sans-serif;--sans:"Paperlogy",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --display:"GmarketSans",var(--sans);--title:var(--sans);
+  /* 굵기: 본문 400 · 메뉴/라벨 500 · 카드 제목/버튼 600 · 섹션 제목 700 (800~900 쓰지 않음) */
+  --w-body:400;--w-menu:500;--w-card:600;--w-sec:700;
+  /* 크기 단계 */
+  --fs-meta:13px;--fs-sub:14px;--fs-body:16px;--fs-read:17px;--fs-card:19px;--fs-lead:20px;--fs-sec:28px;
+  /* 행간 · 자간 */
+  --lh-body:1.7;--lh-read:1.8;--lh-head:1.3;--ls-body:-.015em;--ls-head:-.02em;
   --cut:16px;--wrap:1200px;--ease:cubic-bezier(.2,.75,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);word-break:keep-all;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w-body) var(--fs-body)/var(--lh-body) var(--sans);letter-spacing:var(--ls-body);word-break:keep-all;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 p,h1,h2,h3,ul{margin:0;padding:0}ul{list-style:none}
@@ -635,3 +640,70 @@ ol{margin:0;padding:0;list-style:none}
 @media(max-width:640px){.btile-cv{width:52px;height:72px}.btile-cv.none svg{width:24px;height:24px}}
 /* 준비 중 탭: 흐리게 하되 읽을 수 있는 대비 유지 */
 .lnb a.soon{opacity:1;color:rgba(255,255,255,.78);background:rgba(255,255,255,.05)}
+
+/* ════ 타이포그래피 체계 (Pretendard) ════
+   큰 제목(메인·하위 페이지·게시글 첫 제목)만 GmarketSans, 나머지는 Pretendard.
+   이 아래 규칙이 위쪽의 개별 font 선언을 덮는다. 새 요소는 아래 갈래 중 하나에 넣는다. */
+b,strong{font-weight:var(--w-card)}
+h1,h2,h3,h4{letter-spacing:var(--ls-head)}
+
+/* 1) 큰 제목 — GmarketSans */
+.hero h1,.sub-hero h1,.post-head h1,.person h2,.ini,.brand-t b,.work .no{font-family:var(--display);font-weight:700}
+
+/* 2) 섹션 제목 — 700, PC 28 / 모바일 22 */
+.head h2,.sh,.intro h2,.rchap,.rsec{font-family:var(--sans);font-weight:var(--w-sec);font-size:var(--fs-sec);line-height:var(--lh-head)}
+.intro h2{font-size:clamp(24px,2.8vw,32px)}
+
+/* 3) 카드 제목 — 600, 18~20 */
+.mcard h3,.work h3,.bcard h2,.rtile h2,.ses h3,.slide h2,.join h3,.theme b,.cm-big,.rcard h3,.rlead,.mega-intro b,.chan h2,.quote,.rend-sign
+  {font-family:var(--sans)!important;font-weight:var(--w-card)!important;line-height:var(--lh-head)}
+.mcard h3,.work h3,.bcard h2,.rtile h2,.ses h3,.theme b,.cm-big,.mega-intro b,.chan h2,.join h3{font-size:20px}
+.rcard h3{font-size:clamp(18px,2vw,20px);line-height:1.45}
+.slide h2{font-size:clamp(22px,2.4vw,26px)}
+.rlead,.quote{font-size:var(--fs-lead);line-height:1.5}
+.qs h4,.items b,.list .t,.ch-t b,.quick b,.dl b,.acc b,.facts dt,.prog time,.rtile-by,.person h2 small,.cm-big b
+  {font-family:var(--sans);font-weight:var(--w-card)}
+.quick b{font-size:17px}.qs h4,.items b{font-size:17px}
+.qs b.n{font-family:var(--sans);font-weight:var(--w-sec);font-size:22px}
+
+/* 4) 메뉴 · 탭 · 라벨 — 500 */
+.gnb-t,.gnb>li>a,.sub a,.drawer summary,.drawer li a,.lnb a,.tabs button,.mega h3,.mega li a,.map h4,
+.tag,.three span,.crumb,.slide .k,.list .c,.bchip,.ses .k,.cv h3,.acc .lb,.role,.intro .name,.intro .marks span,
+.rtoc a,.rtile .rmeta,.sub-hero .rby,.rcard blockquote cite,.rcard .rnote span,.rcard sup.fn,.rcard .rnote sup,.ig,.toast,.nophoto,.theme small,.ai-note b,.mcard h3 small
+  {font-family:var(--sans);font-weight:var(--w-menu)}
+.gnb-t,.gnb>li>a{font-size:16px}
+.drawer summary{font-size:17px}
+.tabs button[aria-selected=true],.lnb a[aria-current],.gnb>li.on .gnb-t,.gnb>li.sel .gnb-t{font-weight:var(--w-card)}
+
+/* 5) 버튼 · 이동 링크 — 600 */
+.go,.btns a,.back,.more,.subs a,.copy,.write,.dl small{font-family:var(--sans)}
+.go,.btns a,.back,.bcard .more,.rtile .more,.subs a,.copy,.write{font-weight:var(--w-card)}
+
+/* 6) 본문 — 400, 16(모바일 15) / 길게 읽는 글 17(모바일 16) */
+.slide p,.head p,.mcard>p,.join p,.items li,.pts li,.prog li,.qs p,.facts div,.cv li,.bcard p,.rtile p,.board-top p,.sub a,
+.work .lead,.theme span,.ai-note,.rsec-d{font-size:var(--fs-body);line-height:var(--lh-body)}
+.rcard p,.rcard li,.ses p.t,.lede,.intro p,.close p,.single,.sub-hero .rsum,.hero .ko{font-size:var(--fs-read);line-height:var(--lh-read)}
+.rcard blockquote p{font-family:var(--sans);font-weight:var(--w-menu);font-size:var(--fs-read);line-height:1.7}
+.hero .ko,.sub-hero .rsum{line-height:1.7}
+
+/* 7) 부가 정보 · 날짜 — 13~14, 낮은 명도(--ink-2, 대비 AA 유지) */
+.bmeta,.by,.list time,.note,.src,.add-note,.ch-t small,.acc .hd,.quick small,.brand-t small,.prog small,.rend-t,.rcard .rnote,.mega-intro p,.map a,.foot .who,.ai-note
+  {font-size:var(--fs-sub)!important;line-height:1.6}
+.list time,.bmeta,.quick small,.brand-t small,.map a,.map .grp-t{font-size:var(--fs-meta)!important}
+.foot .who b{font-family:var(--sans);font-weight:var(--w-card)}
+
+/* 8) 제목과 본문 사이 여백 */
+.mcard>p,.bcard p,.rtile p{margin-top:6px}
+.head{margin-bottom:24px}
+.ses h3+.by{margin-top:8px}
+.ses p.t{margin-top:16px}
+.rcard p:first-of-type{margin-top:14px}
+
+@media(max-width:640px){
+  :root{--fs-body:15px;--fs-read:16px;--fs-sec:22px;--fs-card:18px}
+  .mcard h3,.work h3,.bcard h2,.rtile h2,.ses h3,.theme b,.cm-big,.join h3{font-size:18px}
+  .slide h2{font-size:21px}
+  .rlead,.quote{font-size:18px}
+  .intro h2{font-size:24px}
+  .drawer summary{font-size:16px}
+}
