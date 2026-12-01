@@ -21,6 +21,8 @@
 | `admin/` | 글쓰기 화면(Sveltia CMS) — `config.yml` 이 글 템플릿(필드) 정의 |
 | `assets/uploads/` | 글쓰기 화면에서 올린 사진·파일 |
 | `assets/posts.js` | 홈 소식판용 글 목록 — build.py 자동 생성 |
+| `assets/resources.js` | 홈 '자료' 탭용 목록(대학사역자료 게시글·교재, 학생사역자료) — build.py 자동 생성 |
+| `assets/img/og-default.jpg` · `favicon.png` · `apple-touch-icon.png` | 카톡·SNS 공유 미리보기 기본 이미지와 탭 아이콘. og:image 는 build.py 가 절대주소로 넣는다(포럼 글은 목록 사진) |
 | `tools/optimize_uploads.py` | 올린 사진이 600KB를 넘으면 1600px로 줄임 |
 | `.github/workflows/build.yml` | main 에 푸시되면 사진 줄이기 → build.py → 결과 커밋 |
 | `build.py` | `src/` 를 합쳐 고정 페이지 생성 + `content/forum` 으로 게시글·게시판·posts.js 생성 |
@@ -32,6 +34,8 @@
 글쓰기 로그인은 GitHub 토큰(Sign in with Token) 방식. 사용자가 늘면 Cloudflare 인증기(sveltia-cms-auth)를 붙이고 config.yml backend 에 base_url 추가.
 
 ## 합의된 원칙
+
+- 글자색은 `--link`(밝을 때 블루, 다크모드에서 밝은 하늘색) 토큰을 쓴다. `color:var(--blue)`를 새로 쓰지 않는다. 흰 글씨 칩 바탕은 `--chip`(진한 청록, 대비 5.6:1).
 
 - 제목 위 작은 머리글, 01/02 번호, 카드 왼쪽 색 막대, 유니코드 화살표 같은 'AI 티' 나는 장식은 쓰지 않는다.
 - 상단 메뉴는 마우스를 올린 메뉴의 하위메뉴만 펼친다.

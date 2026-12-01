@@ -62,10 +62,9 @@ const NEWS={
     {c:'대학사역',t:'대학생대회 현황 안내',d:'2026',href:'https://hanrimrnf-star.github.io/sfc-winter/'}
   ],
   '자료':[
+    ...(window.RES||[]),
     {c:'영역운동자료',t:'영역운동이란? — 기초 강의안',d:'2026.11',href:F+'about/intro-lecture/'},
-    {c:'영역운동자료',t:'영역운동 선언문',d:'2026.11',href:F+'about/declaration/'},
-    {c:'대학사역자료',t:'대학사역 자료실 준비 중',d:'—'},
-    {c:'청년사역자료',t:'청년사역 자료실 준비 중',d:'—'}
+    {c:'영역운동자료',t:'영역운동 선언문',d:'2026.11',href:F+'about/declaration/'}
   ]
 };
 const tabs=document.getElementById('tabs'), list=document.getElementById('list');

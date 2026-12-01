@@ -51,11 +51,17 @@ DOWN = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M
 WEEK = '월화수목금토일'
 OFF = ' class="off"'
 
+SITE_URL = 'https://sfc-movement.github.io/cyam/'
+
 def page(out, title, desc, menu, main, js=(), og_image=''):
     scripts = ''.join(f'<script src="{j}?v={ver(j)}"></script>\n' for j in ['assets/site.js', *js])
     main = main.replace('__LNB__', re.sub(r'__CUR_(\w+)__',
         lambda m: ' aria-current="page"' if out.startswith(m.group(1)) else '', lnb_univ))
-    og = f'\n<meta property="og:image" content="{e(og_image)}">' if og_image else ''
+    img = og_image or 'assets/img/og-default.jpg'
+    if not img.startswith('http'):
+        img = SITE_URL + img.removeprefix('/cyam/').lstrip('./')
+    og = (f'\n<meta property="og:type" content="website">\n<meta property="og:url" content="{SITE_URL}{"" if out == "index.html" else out}">'
+          f'\n<meta property="og:image" content="{e(img)}">\n<meta name="twitter:card" content="summary_large_image">')
     (R / out).write_text(f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -65,6 +71,9 @@ def page(out, title, desc, menu, main, js=(), og_image=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">{og}
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#27509b">
 <link rel="stylesheet" href="assets/site.css?v={ver('assets/site.css')}">
 </head>
 <body data-menu="{menu}">
@@ -274,7 +283,7 @@ posts = load_posts()
                ensure_ascii=False) + ';\n')
 
 PAGES = [
- ('index.html', SITE, 'SFC 대학청년사역부 — 캠퍼스와 교회, 삶의 모든 영역에서 펼쳐가는 학생신앙운동', '', S/'_home_main.html', ['assets/posts.js', 'assets/home.js']),
+ ('index.html', SITE, 'SFC 대학청년사역부 — 캠퍼스와 교회, 삶의 모든 영역에서 펼쳐가는 학생신앙운동', '', S/'_home_main.html', ['assets/posts.js', 'assets/resources.js', 'assets/home.js']),
  ('about.html', f'대학청년사역부 소개 · {SITE}', '대학청년사역부는 SFC의 대학생 및 교회 대학청년부 사역 전반에 관한 정책을 수립하고 사역을 총괄하는 부서입니다.', '대학청년사역부', S/'about.html', []),
  ('people.html', f'섬기는 사람들 · {SITE}', 'SFC 대학청년사역부를 섬기는 간사들을 소개합니다.', '대학청년사역부', S/'people.html', ['assets/people.js']),
  ('committee.html', f'대학사역위원회 · {SITE}', '전국 대학사역 현장의 목소리를 모아 SFC 대학사역의 방향을 함께 정합니다.', '대학사역', S/'committee.html', []),
@@ -471,3 +480,17 @@ for old in R.glob('univ-art-*.html'):
 for d in UNIV_ART:
     page(d['href'], f'{e(d["title"])} · 대학사역자료 · {SITE}', e(d['summary']), '대학사역',
          render_res(d, hero=univ_hero, back=('univ-resources.html', '대학사역자료 목록')))
+
+# ── 홈 '자료' 탭용 assets/resources.js (대학사역자료·학생사역자료·교재) ──
+def _ym(d): return (d or '')[:7].replace('-', '.')
+_res = ([{'c': '대학사역자료', 't': d['title'], 'd': _ym(d.get('date')), 'href': d['href'], 'k': d.get('date', '')} for d in UNIV_ART]
+        + [{'c': '대학사역자료', 't': f"{b['title']} (교재)", 'd': '교재', 'href': b['url'], 'k': ''} for b in load_books()]
+        + [{'c': '학생사역자료', 't': d['title'], 'd': _ym(d.get('date')), 'href': d['href'], 'k': d.get('date', '')} for d in res])
+for x in _res: x.pop('k')
+(R / 'assets' / 'resources.js').write_text(
+    '/* build.py 가 content/articles · textbooks · resources 에서 자동 생성. 직접 고치지 않는다. */\nwindow.RES=' +
+    json.dumps(_res, ensure_ascii=False) + ';\n')
+# resources.js 가 바뀌었으니 홈을 다시 만들어 ?v= 캐시 번호를 맞춘다
+for _p in PAGES:
+    if _p[0] == 'index.html':
+        page(_p[0], _p[1], _p[2], _p[3], _p[4].read_text(), _p[5])
