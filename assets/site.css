@@ -707,3 +707,16 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
   .intro h2{font-size:24px}
   .drawer summary{font-size:16px}
 }
+
+/* 검토 반영: 굵기를 낮추며 생긴 위계 빈틈을 크기로 메움 */
+.rlead{font-size:var(--fs-read)!important;font-weight:var(--w-menu)!important;color:var(--ink-2);line-height:1.7}
+.rcard h3{font-size:21px}
+.gnb-t,.gnb>li>a{font-size:17px}
+.gnb>li.on .gnb-t,.gnb>li.sel .gnb-t{font-weight:var(--w-card)}
+.bcard h2{font-size:22px}
+.lnb a{font-size:16px}
+@media(max-width:640px){
+  .rcard h3{font-size:19px}
+  .bcard h2{font-size:18px}
+  .lnb a{font-size:15px}
+}
