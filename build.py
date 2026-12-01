@@ -287,6 +287,7 @@ PAGES = [
  ('about.html', f'대학청년사역부 소개 · {SITE}', '대학청년사역부는 SFC의 대학생 및 교회 대학청년부 사역 전반에 관한 정책을 수립하고 사역을 총괄하는 부서입니다.', '대학청년사역부', S/'about.html', []),
  ('people.html', f'섬기는 사람들 · {SITE}', 'SFC 대학청년사역부를 섬기는 간사들을 소개합니다.', '대학청년사역부', S/'people.html', ['assets/people.js']),
  ('committee.html', f'대학사역위원회 · {SITE}', '전국 대학사역 현장의 목소리를 모아 SFC 대학사역의 방향을 함께 정합니다.', '대학사역', S/'committee.html', []),
+ ('field-committee.html', f'영역사역위원회 · {SITE}', '삶의 모든 영역에서 펼쳐지는 SFC 영역운동의 방향을 함께 세웁니다.', '영역사역', S/'field-committee.html', []),
 ]
 for out, title, desc, menu, src, js in PAGES:
     page(out, title, desc, menu, src.read_text(), js)

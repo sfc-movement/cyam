@@ -6,7 +6,7 @@ window.SITE = (() => {
     {t:'대학청년사역부', d:'부서 소개와 섬기는 사람들', items:[{t:'대학청년사역부 소개', href:'about.html', own:1},{t:'섬기는 사람들', href:'people.html', own:1}]},
     {t:'대학사역', d:'캠퍼스 현장을 잇는 사역', items:[{t:'대학사역위원회', href:'committee.html', own:1},{t:'대학사역자료', href:'univ-resources.html', own:1},{t:'대학사역포럼', href:'forum.html', own:1},{t:'대학생대회', kids:[{t:'전국SFC 대학생대회'},{t:'각 U별 대학생대회', href:'https://hanrimrnf-star.github.io/sfc-winter/'}]},{t:'전국 학원연합 학생신앙운동'}]},
     {t:'청년사역', d:'교회 대학청년부와 함께', items:[{t:'청년사역자료'},{t:'청년사역자세미나'},{t:'청년과 SFC'}]},
-    {t:'영역사역', d:'삶의 모든 영역에서 하나님의 주권을', items:[{t:'영역운동자료', href:F+'about/'},{t:'영역협의체', href:F}]},
+    {t:'영역사역', d:'삶의 모든 영역에서 하나님의 주권을', items:[{t:'영역사역위원회', href:'field-committee.html', own:1},{t:'영역운동자료', href:F+'about/'},{t:'영역협의체', href:F}]},
     {t:'학생사역연구소', d:'학생사역을 연구하고 정리합니다', items:[{t:'학생사역진'},{t:'학생사역 연구'},{t:'학생사역자료', href:'resources.html', own:1}]}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
