@@ -74,5 +74,7 @@ window.SITE = (() => {
   const toNew = a => { a.target = '_blank'; a.rel = 'noopener'; };
   document.querySelectorAll(newSel).forEach(toNew);
   document.addEventListener('click', e => { const a = e.target.closest(newSel); if (a) toNew(a); }, true);
+  const curTab = document.querySelector('.lnb [aria-current="page"]');
+  if (curTab) curTab.scrollIntoView({ block: 'nearest', inline: 'center' });
   return {MENU, esc, link, row, J, F};
 })();
