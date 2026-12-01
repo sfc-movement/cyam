@@ -3,6 +3,7 @@
 const {MENU,esc,link,J,F}=window.SITE;
 // 대표 배너
 const SLIDES=[
+  {t:'2026 환경영역컨퍼런스 "앎과 삶"',p:'2026년 12월 5일(토) 세종시 새활용센터에서 창조 세계를 알아가고 살아가는 자리를 엽니다.',href:F+'environment/2026-12-05-conference/',img:'assets/img/env-conference-2026-cover.jpg',go:'모임 안내 보기'},
   {t:'2026 가을 대학사역포럼',p:'‘매력적인 공동체 만들기’를 주제로 열린 포럼의 발제와 현장 이야기를 정리했습니다.',href:'forum-2026-fall.html',img:'assets/img/forum/2026-fall/cover.jpg',go:'스케치 보기'},
   {t:'영역운동이란?',p:'교회와 학원을 넘어 삶의 모든 영역에서 하나님의 통치를 회복하는 운동의 기초와 현 주소를 다룬 강의안입니다.',href:F+'about/intro-lecture/',img:'assets/img/field-logo.png',go:'강의안 읽기'},
   {t:'우리 학교 SFC 찾기',p:'지역 U별 캠퍼스 모임의 인스타 계정을 찾고 가입 신청을 남길 수 있어요.',href:'https://campus.sfc.or.kr/',img:'assets/img/campus-map.jpg',map:1,go:'캠퍼스 찾기'},
@@ -57,6 +58,7 @@ document.getElementById('quick').innerHTML=QUICK.map(q=>`<li>${q.href?`<a href="
 // 소식판 (예시 배치)
 const NEWS={
   '소식':[
+    {c:'영역사역',t:'2026 환경영역컨퍼런스 "앎과 삶"',d:'2026.12.05',href:F+'environment/2026-12-05-conference/'},
     ...(window.POSTS||[]),
     {c:'영역사역',t:'환경영역 11월 책모임 스케치',d:'2026.11',href:F+'environment/'},
     {c:'영역사역',t:'2026 선교영역×통일영역 연합 컨퍼런스',d:'2026.11',href:F},
