@@ -316,10 +316,10 @@ def lab_hero(h1, crumbs, extra=''):
     </div>
   </section>'''
 
-def load_res():
+def load_res(folder='resources', prefix='res-'):
     out = []
-    for f in sorted((R / 'content' / 'resources').glob('*.json')):
-        d = json.loads(f.read_text()); d['href'] = f'res-{d["slug"]}.html'; out.append(d)
+    for f in sorted((R / 'content' / folder).glob('*.json')):
+        d = json.loads(f.read_text()); d['href'] = f'{prefix}{d["slug"]}.html'; out.append(d)
     return sorted(out, key=lambda d: d.get('order', 99))
 
 def res_face(d, size, cls):
@@ -327,7 +327,7 @@ def res_face(d, size, cls):
         return f'<img class="{cls}" src="{e(d["author_photo"])}" alt="" width="{size}" height="{size}" loading="lazy">'
     return f'<span class="{cls} mark" aria-hidden="true">{logo}</span>'
 
-def render_res(d):
+def render_res(d, hero=None, back=('resources.html', '학생사역자료 목록')):
     chips = ''.join(f'<li><a href="#ch-{i}">{e(c["title"])}</a></li>' for i, c in enumerate(d['chapters'], 1))
     body = []
     for i, ch in enumerate(d['chapters'], 1):
@@ -343,7 +343,7 @@ def render_res(d):
       <p class="rby"><span class="piece">{e(d.get('kind', '자료'))}</span>{e(d.get('author', ''))} · 카드 {n}장</p>
       <ul class="rtoc">{chips}</ul>'''
     return f'''<main>
-{lab_hero(e(d['title']), [(LAB, None), ('학생사역자료', 'resources.html')], extra)}
+{hero(e(d['title']), extra) if hero else lab_hero(e(d['title']), [(LAB, None), ('학생사역자료', 'resources.html')], extra)}
   <div class="in rdeck">
 {chr(10).join(body)}
     <footer class="rcard rend">
@@ -351,7 +351,7 @@ def render_res(d):
       <p class="rend-sign">{e(d.get('author', ''))}</p>
       <p class="rend-t">함께 읽어 주셔서 고맙습니다.</p>
     </footer>
-    <a class="back piece" href="resources.html">{ARL}학생사역자료 목록</a>
+    <a class="back piece" href="{back[0]}">{ARL}{back[1]}</a>
   </div>
 </main>'''
 
@@ -422,11 +422,52 @@ __LNB__
     </div>
   </section>
   <div class="in">
-    <div class="board-top"><p>캠퍼스 현장에서 쓰는 교재와 자료입니다. 파일은 구글 드라이브에서 새 창으로 열립니다.</p><a class="write" href="admin/#/collections/textbooks/new" rel="nofollow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z M9.5 4l2.5 2.5"/></svg>교재 올리기</a></div>
-    <div class="rlist" id="textbooks">
+    <div class="board-top"><p>캠퍼스 현장에서 쓰는 글과 교재입니다. 교재 파일은 구글 드라이브에서 새 창으로 열립니다.</p><a class="write" href="admin/#/collections/textbooks/new" rel="nofollow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z M9.5 4l2.5 2.5"/></svg>교재 올리기</a></div>
+    {univ_articles_html()}
+    <h2 class="rsec" id="textbooks">교재</h2>
+    <div class="rlist">
       {chr(10).join('      ' + c for c in books).strip() or '<p class="rsec-d">준비 중입니다.</p>'}
     </div>
   </div>
 </main>'''
 
+UNIV_ART = load_res('articles', 'univ-art-')
+
+def univ_articles_html():
+    if not UNIV_ART:
+        return ''
+    cards = []
+    for d in UNIV_ART:
+        n = sum(len(c['cards']) for c in d['chapters'])
+        cards.append(f'''<a class="rtile" href="{d['href']}">
+        {res_face(d, 64, 'rtile-ph')}
+        <div class="rtile-b">
+        <span class="rmeta"><span class="bchip piece">{e(d.get('kind', '글'))}</span><span>카드 {n}장</span></span>
+        <h2>{e(d['title'])}</h2>
+        <p>{e(d['summary'])}</p>
+        <span class="rtile-by">{e(d.get('author', ''))}</span>
+        <span class="more">글 읽기{ARR}</span>
+        </div>
+      </a>''')
+    return f'''<h2 class="rsec" id="articles">게시글</h2>
+    <div class="rlist">
+      {chr(10).join('      ' + c for c in cards).strip()}
+    </div>'''
+
+def univ_hero(h1, extra):
+    return f'''  <section class="sub-hero">
+    <div class="in">
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>›</span><span>대학사역</span><span>›</span><a href="univ-resources.html">대학사역자료</a></nav>
+      <h1>{h1}</h1>{extra}
+__LNB__
+    </div>
+  </section>'''
+
 page('univ-resources.html', f'대학사역자료 · {SITE}', '캠퍼스 현장에서 쓰는 교재와 자료입니다.', '대학사역', render_univ_res())
+
+for old in R.glob('univ-art-*.html'):
+    if old.name not in {d['href'] for d in UNIV_ART}:
+        old.unlink(); print('removed', old.name)
+for d in UNIV_ART:
+    page(d['href'], f'{e(d["title"])} · 대학사역자료 · {SITE}', e(d['summary']), '대학사역',
+         render_res(d, hero=univ_hero, back=('univ-resources.html', '대학사역자료 목록')))
