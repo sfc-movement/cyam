@@ -350,13 +350,17 @@ def render_res(d, hero=None, back=('resources.html', '학생사역자료 목록'
     </section>''')
     n = sum(len(c['cards']) for c in d['chapters'])
     extra = f'''
-      <p class="rsum">{e(d['summary'])}</p>
-      <p class="rby"><span class="piece">{e(d.get('kind', '자료'))}</span>{e(d.get('author', ''))} · 카드 {n}장</p>
-      <ul class="rtoc">{chips}</ul>'''
+      <p class="rby"><span class="piece">{e(d.get('kind', '자료'))}</span>{e(d.get('author', ''))} · 카드 {n}장</p>'''
+    head_parts = []
+    if d.get('summary'):
+        head_parts.append(f'      <p class="rsum">{e(d["summary"])}</p>')
+    if chips:
+        head_parts.append(f'      <ul class="rtoc">{chips}</ul>')
+    rhead = ('    <section class="rhead" aria-label="요약과 목차">\n' + '\n'.join(head_parts) + '\n    </section>\n') if head_parts else ''
     return f'''<main>
 {hero(e(d['title']), extra) if hero else lab_hero(e(d['title']), [(LAB, None), ('학생사역자료', 'resources.html')], extra)}
   <div class="in rdeck">
-{chr(10).join(body)}
+{rhead}{chr(10).join(body)}
     <footer class="rcard rend">
       {res_face(d, 96, 'rend-ph')}
       <p class="rend-sign">{e(d.get('author', ''))}</p>

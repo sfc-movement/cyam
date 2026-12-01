@@ -560,13 +560,15 @@ ol{margin:0;padding:0;list-style:none}
 .close p a{color:#fff}
 
 /* ── 학생사역자료: 카드로 넘겨 읽는 자료 ── */
-.sub-hero .rsum{margin-top:14px;max-width:40em;font-size:17px;line-height:1.75;color:rgba(255,255,255,.88)}
-.sub-hero .rby{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font:700 14px var(--sans);color:rgba(255,255,255,.8)}
+.sub-hero .rby{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font:700 14px var(--sans);color:rgba(255,255,255,.88)}
 .sub-hero .rby .piece{padding:5px 14px 5px 11px;background:var(--chip);color:#fff;font-size:13px;--c:8px}
-.rtoc{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.rtoc a{display:block;padding:7px 15px;border:1px solid rgba(255,255,255,.45);border-radius:99px;font:700 13.5px var(--sans);color:#fff;transition:background .2s}
-.rtoc a:hover{background:rgba(255,255,255,.16)}
-.rdeck{max-width:820px;padding-top:24px;padding-bottom:72px}
+.rhead{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.rhead .rsum{max-width:44em;font-family:var(--sans);font-weight:var(--w-menu);font-size:var(--fs-read);line-height:1.75;color:var(--ink-2)}
+.rtoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rtoc a{display:block;padding:7px 15px;background:var(--card);border:1px solid var(--line);border-radius:99px;font:500 13.5px var(--sans);color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.rtoc a:hover{background:var(--soft);border-color:var(--link);color:var(--link)}
+.rdeck{max-width:820px;padding-top:36px;padding-bottom:72px}
+.rhead+.rchap{margin-top:36px}
 .rchap{display:flex;align-items:center;gap:12px;margin:48px 2px 16px;font:700 clamp(21px,2.6vw,26px)/1.35 var(--title);letter-spacing:-.02em;scroll-margin-top:96px;text-wrap:balance}
 .rchap::before{content:"";flex:none;width:20px;height:13px;background:var(--teal);clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
 .rcard{margin-top:14px;padding:28px 32px 30px;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:22px 0 0 22px;
