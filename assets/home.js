@@ -37,7 +37,8 @@ document.addEventListener('visibilitychange',()=>{hold=document.hidden;arm()});
 const hero=document.querySelector('.hero');
 if(hero&&!RM){
   const h1=hero.querySelector('h1');
-  h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+  if(h1.querySelector('img')) h1.innerHTML=`<span class="w"><span style="--i:0">${h1.innerHTML}</span></span>`;
+  else h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
   hero.querySelectorAll('.three span').forEach((s,i)=>s.style.setProperty('--i',i));
   hero.classList.add('enter');
 }

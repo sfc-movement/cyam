@@ -720,3 +720,10 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
   .bcard h2{font-size:18px}
   .lnb a{font-size:15px}
 }
+
+/* 대학청년사역부 워드마크(디자인 소스: assets/img/brand) */
+.hero h1.wmk{margin-top:6px;max-width:560px;line-height:0}
+.hero h1.wmk img{display:block;width:100%;height:auto}
+.hero h1.wmk .w,.hero h1.wmk .w>span{display:block}
+.foot-wmk{display:block;width:230px;max-width:100%;height:auto;margin-top:10px;opacity:.92}
+@media(max-width:640px){.hero h1.wmk{max-width:100%}}
