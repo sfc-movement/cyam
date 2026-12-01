@@ -58,10 +58,15 @@ def page(out, title, desc, menu, main, js=(), og_image=''):
     main = main.replace('__LNB__', re.sub(r'__CUR_(\w+)__',
         lambda m: ' aria-current="page"' if out.startswith(m.group(1)) else '', lnb_univ))
     img = og_image or 'assets/img/og-default.jpg'
+    og_dim = ''
     if not img.startswith('http'):
-        img = SITE_URL + img.removeprefix('/cyam/').lstrip('./')
+        rel_img = img.removeprefix('/cyam/').lstrip('./')
+        q = f'?v={ver(rel_img)}' if (R / rel_img).exists() else ''
+        img = SITE_URL + rel_img + q
+        if rel_img == 'assets/img/og-default.jpg':
+            og_dim = '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
     og = (f'\n<meta property="og:type" content="website">\n<meta property="og:url" content="{SITE_URL}{"" if out == "index.html" else out}">'
-          f'\n<meta property="og:image" content="{e(img)}">\n<meta name="twitter:card" content="summary_large_image">')
+          f'\n<meta property="og:image" content="{e(img)}">{og_dim}\n<meta name="twitter:card" content="summary_large_image">')
     (R / out).write_text(f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
