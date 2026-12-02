@@ -757,10 +757,20 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
 .ubody h3{margin-top:8px;font-family:var(--sans);font-weight:var(--w-card);font-size:19px;line-height:var(--lh-head);color:var(--ink)}
 .ucampus{margin-top:3px;font-size:var(--fs-sub);color:var(--ink-2)}
 .ubio{margin-top:10px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.union-people{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:12px}
+.union-people .person{grid-template-columns:250px minmax(0,1fr)}
+.union-people .ph img{object-position:50% 25%}
+.union-people .acc b{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:900px){
+  .union-people .person{grid-template-columns:minmax(0,1fr)}
+  .union-people .ph-empty{aspect-ratio:16/9}
+}
 @media(max-width:640px){
   .union-empty{padding:32px 20px}
   .ugrid{grid-template-columns:minmax(0,1fr)}
   .ucard{padding:20px 18px}
+  .union-people .ph-empty{aspect-ratio:16/9}
+  .union-people .acc b{font-size:15px}
 }
 .union-hero-card{padding:clamp(24px,3.2vw,40px) clamp(20px,3.6vw,44px);background:var(--blue);color:#fff;border-radius:22px 0 0 22px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
 .union-hero-card .bmeta{color:rgba(255,255,255,.88)}
@@ -857,6 +867,7 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
 @keyframes fb-fade{from{opacity:0}to{opacity:1}}
 @keyframes fb-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:640px){
+  .toast{bottom:68px}
   .fb-fab-wrap{right:14px;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 12px))}
   .fb-fab{padding:11px 18px 11px 14px;font-size:14px;gap:6px}
   .fb-fab svg{width:16px;height:16px}
