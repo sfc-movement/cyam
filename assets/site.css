@@ -762,3 +762,24 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
   .ugrid{grid-template-columns:minmax(0,1fr)}
   .ucard{padding:20px 18px}
 }
+.union-hero-card{padding:clamp(24px,3.2vw,40px) clamp(20px,3.6vw,44px);background:var(--blue);color:#fff;border-radius:22px 0 0 22px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.union-hero-card .bmeta{color:rgba(255,255,255,.88)}
+.union-hero-card h3{margin-top:14px;font:700 clamp(26px,3.4vw,36px)/1.2 var(--display);letter-spacing:-.02em;color:#fff}
+.rcard>p:first-child{margin-top:0}
+.union-motto{margin-top:20px!important;font-family:var(--display)!important;font-weight:700!important;font-size:clamp(20px,2.4vw,24px)!important;color:var(--link)!important;letter-spacing:-.015em}
+.union-ref{margin-top:24px;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:20px 0 0 20px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.union-ref summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:20px 26px;cursor:pointer}
+.union-ref summary::-webkit-details-marker{display:none}
+.union-ref summary b{font-family:var(--sans);font-weight:var(--w-card);font-size:17px;color:var(--ink)}
+.union-ref summary small{font-size:var(--fs-sub);color:var(--ink-2)}
+.union-ref summary::after{content:"+";margin-left:auto;font:700 22px/1 var(--sans);color:var(--link)}
+.union-ref[open] summary::after{content:"−"}
+.union-ref-body{padding:6px clamp(20px,3.2vw,44px) clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.union-ref-body h4{margin:28px 0 0;font-family:var(--sans);font-weight:var(--w-sec);font-size:19px;line-height:1.4;color:var(--ink)}
+.union-ref-body p{margin-top:12px;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink)}
+.union-ref-body blockquote{margin:14px 0 0;padding:16px 20px;background:var(--soft);border-radius:16px 0 0 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.union-ref-body blockquote p{margin:0;font-family:var(--sans);font-weight:var(--w-menu);font-size:var(--fs-read);line-height:1.7;color:var(--link)}
+:root[data-theme=dark] .union-ref-body blockquote p{color:#cfe2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .union-ref-body blockquote p{color:#cfe2ff}}
+.union-ref-body blockquote cite{display:block;margin-top:6px;font-size:13px;font-weight:var(--w-menu);font-style:normal;color:var(--ink-2)}
+.union-ref-body .rnote{margin-top:14px;padding:12px 16px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.7;color:var(--ink-2)}
