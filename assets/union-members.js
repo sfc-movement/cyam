@@ -1,10 +1,10 @@
-/* 전국 학원연합 학생신앙운동 위원 소개 — 위원을 추가할 때는 아래 UNION_MEMBERS 배열에
-   { role: '전국학원연합 위원장', name: '홍길동', title: '위원장', region: '○○U', campus: '○○대SFC', email: '', photo: '' }
+/* 전국학생신앙운동 학원연합 위원 소개 — 위원을 추가할 때는 아래 UNION_MEMBERS 배열에
+   { role: '38대 학원연합 위원장', name: '홍길동', title: '위원장', region: '○○U', campus: '○○대SFC', email: '', photo: '' }
    형식으로 한 사람씩 넣으면 '섬기는 사람들'과 같은 양식의 카드가 생성된다.
    photo 가 비어 있으면 사진 칸을 빈칸으로 둔다. */
 const UNION_MEMBERS = [
   {
-    role: '전국학원연합 위원장',
+    role: '38대 학원연합 위원장',
     name: '이희재', title: '위원장',
     region: '대구경북U',
     campus: '영남대SFC',
@@ -12,7 +12,7 @@ const UNION_MEMBERS = [
     photo: ''
   },
   {
-    role: '전국학원연합 총무',
+    role: '38대 학원연합 총무',
     name: '성주헌', title: '총무',
     region: '경동U',
     campus: '한동대SFC',
@@ -20,7 +20,7 @@ const UNION_MEMBERS = [
     photo: ''
   },
   {
-    role: '전국학원연합 서기',
+    role: '38대 학원연합 서기',
     name: '유은서', title: '서기',
     region: '충청U',
     campus: '안서SFC',
@@ -34,7 +34,7 @@ const {esc} = window.SITE;
 const box = document.getElementById('union-members');
 if (box) {
   if (!UNION_MEMBERS.length) {
-    box.innerHTML = `<div class="union-empty"><b>위원 소개를 준비하고 있습니다</b><p>전국 학원연합 학생신앙운동 위원 명단과 소개가 정리되는 대로 이곳에 올라옵니다.</p></div>`;
+    box.innerHTML = `<div class="union-empty"><b>위원 소개를 준비하고 있습니다</b><p>전국학생신앙운동 학원연합 위원 명단과 소개가 정리되는 대로 이곳에 올라옵니다.</p></div>`;
   } else {
     box.innerHTML = `<div class="people union-people">${UNION_MEMBERS.map(m => `
       <article class="person">
