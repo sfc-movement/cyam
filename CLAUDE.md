@@ -12,6 +12,7 @@
 | `assets/site.js` | **상단 메뉴·서랍 메뉴·바닥 사이트맵 데이터(MENU).** 메뉴 수정은 여기서만. href 없으면 '준비 중' |
 | `assets/home.js` | 홈 배너(SLIDES)·바로가기(QUICK)·소식판(NEWS) 데이터 |
 | `assets/people.js` | 섬기는 사람들(PEOPLE) — 멤버 추가는 배열에 한 사람 분량 복사 |
+| `assets/union-members.js` | 전국 학원연합 학생신앙운동 위원 소개(UNION_MEMBERS) — 대표 홈 `union.html`과 하위 3개 페이지(`union-members.html` · `union-banner.html` · `union-activities.html`)가 `src/_lnb_union.html` 4개 탭을 공유 |
 | `assets/site.css` | 전체 스타일 |
 | `assets/fonts/` | GmarketSansBold(서브셋, 큰 제목용)와 `pretendard/`(Pretendard Variable 동적 서브셋 — 페이지에 쓰인 글자 조각만 내려받음, 외부 CDN 없이 자체 호스팅). build.py 가 `pretendard/pretendard.css`를 site.css 앞에 넣는다 |
 | `content/forum/*.json` | **대학사역포럼 글 데이터.** 관리자 '글쓰기' 화면(/admin)이 저장하는 곳. 직접 고쳐도 된다 |

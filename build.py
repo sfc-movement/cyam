@@ -41,6 +41,7 @@ def ver(f):
     return hashlib.md5((R / f).read_bytes()).hexdigest()[:8]
 
 lnb_univ = (S / '_lnb_univ.html').read_text()
+lnb_union = (S / '_lnb_union.html').read_text()
 logo = (S / 'logo.svg').read_text(); wm = (S / 'wm.svg').read_text()
 header = (S / '_header.html').read_text().replace('__LOGO__', logo)
 footer = (S / '_footer.html').read_text().replace('__WM__', wm).replace('__LOGO__', logo)
@@ -55,8 +56,10 @@ SITE_URL = 'https://sfc-movement.github.io/cyam/'
 
 def page(out, title, desc, menu, main, js=(), og_image=''):
     scripts = ''.join(f'<script src="{j}?v={ver(j)}"></script>\n' for j in ['assets/site.js', *js])
-    main = main.replace('__LNB__', re.sub(r'__CUR_(\w+)__',
+    main = main.replace('__LNB__', re.sub(r'__CUR_([\w-]+)__',
         lambda m: ' aria-current="page"' if out.startswith(m.group(1)) else '', lnb_univ))
+    main = main.replace('__LNB_UNION__', re.sub(r'__CUR_([\w-]+)__',
+        lambda m: ' aria-current="page"' if out == f'{m.group(1)}.html' else '', lnb_union))
     img = og_image or 'assets/img/og-default.jpg'
     og_dim = ''
     if not img.startswith('http'):
@@ -294,6 +297,10 @@ PAGES = [
  ('people.html', f'섬기는 사람들 · {SITE}', 'SFC 대학청년사역부를 섬기는 간사들을 소개합니다.', '대학청년사역부', S/'people.html', ['assets/people.js']),
  ('committee.html', f'대학사역위원회 · {SITE}', '전국 대학사역 현장의 목소리를 모아 SFC 대학사역의 방향을 함께 정합니다.', '대학사역', S/'committee.html', []),
  ('field-committee.html', f'영역사역위원회 · {SITE}', '삶의 모든 영역에서 펼쳐지는 SFC 영역운동의 방향을 함께 세웁니다.', '영역사역', S/'field-committee.html', []),
+ ('union.html', f'전국학원연합학생신앙운동 · {SITE}', '전국 캠퍼스 운동원들이 함께 세워가는 전국 학원연합 학생신앙운동입니다.', '대학사역', S/'union.html', []),
+ ('union-members.html', f'위원 소개 · 전국학원연합학생신앙운동 · {SITE}', '전국 학원연합 학생신앙운동을 함께 이끌어 가는 위원들을 소개합니다.', '대학사역', S/'union-members.html', ['assets/union-members.js']),
+ ('union-banner.html', f'학원연합기치문·주력운동 · 전국학원연합학생신앙운동 · {SITE}', '전국 학원연합 학생신앙운동이 지향하는 기치문과 한 해의 주력운동을 소개합니다.', '대학사역', S/'union-banner.html', []),
+ ('union-activities.html', f'모임 안내·사역 스케치 · 전국학원연합학생신앙운동 · {SITE}', '전국 학원연합 학생신앙운동의 다가오는 모임 안내와 함께한 사역 스케치를 모읍니다.', '대학사역', S/'union-activities.html', []),
 ]
 for out, title, desc, menu, src, js in PAGES:
     page(out, title, desc, menu, src.read_text(), js)

@@ -735,3 +735,30 @@ h1,h2,h3,h4{letter-spacing:var(--ls-head)}
   .foot .wm{width:112px;flex:none}
   .foot-wmk{width:auto;flex:1;min-width:0;max-width:200px;padding-left:12px;border-left:1px solid rgba(255,255,255,.26)}
 }
+
+/* 전국 학원연합 학생신앙운동 */
+.union-body{padding-bottom:72px}
+.union-sec{margin-top:28px}
+.union-sec .sh{margin:40px 0 18px}
+.union-sec:first-of-type .sh{margin-top:28px}
+.union-empty{padding:44px 28px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:20px 0 0 20px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.union-empty b{display:block;font-family:var(--sans);font-weight:var(--w-card);font-size:18px;color:var(--ink)}
+.union-empty p{margin-top:8px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
+.union-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.union-cards .rtile{height:100%}
+.union-cards .rtile-b{display:flex;flex-direction:column;gap:8px;height:100%}
+.union-cards .rtile .more{margin-top:auto;padding-top:10px}
+@media(max-width:900px){.union-cards{grid-template-columns:minmax(0,1fr)}}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.ucard{display:flex;gap:18px;align-items:flex-start;padding:24px;background:var(--card);box-shadow:0 1px 0 var(--line);border-radius:20px 0 0 20px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.uph{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.uph img{width:100%;height:100%;object-fit:cover;display:block}
+.uph .ini{font:700 24px var(--display);color:var(--link)}
+.ubody h3{margin-top:8px;font-family:var(--sans);font-weight:var(--w-card);font-size:19px;line-height:var(--lh-head);color:var(--ink)}
+.ucampus{margin-top:3px;font-size:var(--fs-sub);color:var(--ink-2)}
+.ubio{margin-top:10px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+@media(max-width:640px){
+  .union-empty{padding:32px 20px}
+  .ugrid{grid-template-columns:minmax(0,1fr)}
+  .ucard{padding:20px 18px}
+}
