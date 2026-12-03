@@ -300,10 +300,11 @@ PAGES = [
  ('union.html', f'전국학생신앙운동 학원연합 · {SITE}', '전국 캠퍼스 운동원들이 함께 세워가는 전국학생신앙운동 학원연합입니다.', '대학사역', S/'union.html', []),
  ('union-members.html', f'위원 소개 · 전국학생신앙운동 학원연합 · {SITE}', '38대 학원연합 위원들을 소개합니다.', '대학사역', S/'union-members.html', ['assets/union-members.js']),
  ('union-banner.html', f'학원연합기치문·주력운동 · 전국학생신앙운동 학원연합 · {SITE}', '전국학생신앙운동 학원연합이 지향하는 기치문과 한 해의 주력운동을 소개합니다.', '대학사역', S/'union-banner.html', []),
+ ('conf-53.html', f'제53회 전국SFC 대학생대회 스케치 · 우리가 사랑하자 · {SITE}', '2026년 6월 30일부터 7월 4일까지 호서대학교 아산캠퍼스에서 열린 제53회 전국SFC 대학생대회 「우리가 사랑하자」 스케치.', '대학사역', S/'conf-53.html', []),
  ('union-activities.html', f'모임 안내·사역 스케치 · 전국학생신앙운동 학원연합 · {SITE}', '전국학생신앙운동 학원연합의 다가오는 모임 안내와 함께한 사역 스케치를 모읍니다.', '대학사역', S/'union-activities.html', []),
 ]
 for out, title, desc, menu, src, js in PAGES:
-    page(out, title, desc, menu, src.read_text(), js)
+    page(out, title, desc, menu, src.read_text(), js, og_image='assets/img/conf/53/poster.jpg' if out == 'conf-53.html' else '')
 
 page('forum.html', f'대학사역포럼 · {SITE}', '시대적 변화와 대학생들의 삶과 문화를 이해하고, 대학사역의 방향과 전략을 함께 모색합니다.',
      '대학사역', (S/'forum.html').read_text().replace('__POSTLIST__', render_list(posts)))
