@@ -17,7 +17,7 @@ const UNION_MEMBERS = [
     region: '경동U',
     campus: '한동대SFC',
     email: 'jhsung9403@gmail.com',
-    photo: ''
+    photo: 'assets/img/people/union-sung-juheon.jpg'
   },
   {
     role: '38대 학원연합 서기',
