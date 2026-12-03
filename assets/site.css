@@ -1044,10 +1044,17 @@ html:has(.cf){scroll-padding-top:150px}
 
 /* 대회 스케치: 주제곡 버튼 강조(물결처럼 번지는 테두리) + 흘러가는 안내 문구 */
 .cf-pulse{position:relative;isolation:isolate}
-.cf-song .cf-pulse{box-shadow:0 0 0 0 rgba(192,49,43,.55);animation:cf-pulse 1.8s var(--ease) infinite}
-@keyframes cf-pulse{0%{box-shadow:0 0 0 0 rgba(192,49,43,.5)}70%{box-shadow:0 0 0 14px rgba(192,49,43,0)}100%{box-shadow:0 0 0 0 rgba(192,49,43,0)}}
+/* 버튼이 사선 조각(clip-path)이라 box-shadow가 잘린다 → 같은 모양 복제 두 겹이 밖으로 번진다 */
+.cf-pw{position:relative;display:inline-flex;isolation:isolate}
+.cf-pw::before,.cf-pw::after{content:"";position:absolute;inset:0;z-index:-1;background:#c0312b;border-radius:999px 0 0 999px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);transform-origin:40% 50%;animation:cf-ripple 1.8s cubic-bezier(.2,.6,.3,1) infinite}
+.cf-pw::after{animation-delay:.6s}
+@keyframes cf-ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.22,1.9);opacity:0}}
+.cf-song .cf-pulse{animation:cf-pop 1.8s var(--ease) infinite;box-shadow:none}
+@keyframes cf-pop{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}26%{transform:scale(1)}}
+.cf-pw:hover::before,.cf-pw:hover::after,.cf-pw:hover .cf-pulse{animation-play-state:paused}
 .cf-song .cf-pulse .yt{animation:cf-beat 1.8s var(--ease) infinite}
-@keyframes cf-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+@keyframes cf-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.5)}26%{transform:scale(1)}}
 .cf-song .cf-pulse{border-radius:999px}
 .cf-ticker{margin-top:14px;max-width:440px;overflow:hidden;white-space:nowrap;font:var(--w-menu) 14.5px var(--sans);color:var(--c-red-t);
   -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -1056,7 +1063,7 @@ html:has(.cf){scroll-padding-top:150px}
 @keyframes cf-tick{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
 .cf-ticker:hover .tk-run{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  .cf-song .cf-pulse,.cf-song .cf-pulse .yt,.tk-run{animation:none}
+  .cf-song .cf-pulse,.cf-song .cf-pulse .yt,.tk-run{animation:none} .cf-pw::before,.cf-pw::after{display:none}
   .cf-ticker{-webkit-mask:none;mask:none;white-space:normal}
   .tk-run span[aria-hidden]{display:none}
 }
