@@ -1041,3 +1041,22 @@ html:has(.cf){scroll-padding-top:150px}
   .cf-videos .arr{display:none}
   .vd-t b{font-size:15.5px}
 }
+
+/* 대회 스케치: 주제곡 버튼 강조(물결처럼 번지는 테두리) + 흘러가는 안내 문구 */
+.cf-pulse{position:relative;isolation:isolate}
+.cf-song .cf-pulse{box-shadow:0 0 0 0 rgba(192,49,43,.55);animation:cf-pulse 1.8s var(--ease) infinite}
+@keyframes cf-pulse{0%{box-shadow:0 0 0 0 rgba(192,49,43,.5)}70%{box-shadow:0 0 0 14px rgba(192,49,43,0)}100%{box-shadow:0 0 0 0 rgba(192,49,43,0)}}
+.cf-song .cf-pulse .yt{animation:cf-beat 1.8s var(--ease) infinite}
+@keyframes cf-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.cf-song .cf-pulse{border-radius:999px}
+.cf-ticker{margin-top:14px;max-width:440px;overflow:hidden;white-space:nowrap;font:var(--w-menu) 14.5px var(--sans);color:var(--c-red-t);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tk-run{display:inline-flex;animation:cf-tick 16s linear infinite}
+.tk-run span{padding-right:56px}
+@keyframes cf-tick{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+.cf-ticker:hover .tk-run{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .cf-song .cf-pulse,.cf-song .cf-pulse .yt,.tk-run{animation:none}
+  .cf-ticker{-webkit-mask:none;mask:none;white-space:normal}
+  .tk-run span[aria-hidden]{display:none}
+}
