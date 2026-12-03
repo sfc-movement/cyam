@@ -913,10 +913,21 @@ html:has(.cf){scroll-padding-top:150px}
 .cf-plan td{color:var(--ink-2)}
 .cf-plan td:last-child{color:var(--ink);font-weight:var(--w-menu)}
 /* 주제: 성구 + 세 갈래 */
-.cf-verse{margin:48px 0 0;padding:56px clamp(28px,5vw,72px);border-radius:28px;background:#1d3f7a;color:#fff;
+.cf-verse{position:relative;overflow:hidden;margin:48px 0 0;padding:56px clamp(28px,5vw,72px);border-radius:28px;background:linear-gradient(120deg,#b32b26 0%,#9a3a55 48%,#2a6f9e 100%);color:#fff;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
 .cf-verse p{font:700 clamp(22px,2.5vw,34px)/1.6 var(--display);letter-spacing:-.02em;word-break:keep-all;max-width:28em}
-.cf-verse cite{display:block;margin-top:20px;font:var(--w-menu) 16px var(--sans);font-style:normal;color:#fff}
+.cf-verse p,.cf-verse cite{position:relative}
+.cf-verse p{max-width:min(24em,82%)}
+.cf-verse cite{display:inline-block;margin-top:22px;padding:6px 18px 6px 14px;border-radius:999px 0 0 999px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);background:#eeb033;color:#3a2600;font:var(--w-card) 15px var(--sans);font-style:normal}
+/* 포스터의 물방울: 빨강·노랑(불꽃)과 하늘(물) */
+.cf-drops{position:absolute;inset:0;pointer-events:none}
+.dr{position:absolute;display:block}
+.dr svg{display:block;width:100%;height:auto}
+.cf-verse .dr{opacity:.9}
+.cf-verse .d1{right:5%;top:-14px;width:64px;fill:#eeb033}
+.cf-verse .d2{right:11%;top:46%;width:34px;fill:#9fd0ea}
+.cf-verse .d3{right:3%;bottom:18%;width:44px;fill:#e2553f}
+.cf-verse .d4{right:22%;bottom:-10px;width:26px;fill:#f3c552}
 /* 말씀: 저녁 경건회 줄 목록 + 강사 */
 .cf-eve{margin-top:48px;border-top:1px solid var(--ink)}
 .cf-eve li{display:grid;grid-template-columns:7em minmax(0,13rem) minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -962,12 +973,18 @@ html:has(.cf){scroll-padding-top:150px}
 .cf-gallery figcaption{position:absolute;left:14px;bottom:14px;padding:6px 14px 6px 11px;border-radius:999px 0 0 999px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);background:rgba(8,16,40,.72);color:#fff;font:var(--w-menu) 13.5px var(--sans)}
 .cf-credit{margin-top:14px;text-align:right;font-size:var(--fs-meta);color:var(--ink-2)}
 /* 마무리 띠 */
-.cf-end{margin-top:112px;background:#14295a;color:#fff;position:relative;overflow:hidden}
+.cf-end{margin-top:112px;background:linear-gradient(180deg,#f8e3e1 0%,#f7eedd 50%,#dceaf1 100%);color:#10224a;position:relative;overflow:hidden}
 .cf-end .in{position:relative;padding-top:96px;padding-bottom:96px;text-align:center}
 .cf-end-v{font:700 clamp(30px,4vw,52px)/1.35 var(--display);letter-spacing:-.025em}
-.cf-end-r{margin-top:14px;font:var(--w-menu) 16px var(--sans)}
+.cf-end-r{margin-top:14px;font:var(--w-menu) 16px var(--sans);color:#3f4d6b}
+.cf-end .c-sky{color:#1d6d9c}.cf-end .c-red{color:#b02a24}.cf-end .c-yel{color:#8a5a00}
+.cf-end .e1{left:6%;top:14%;width:70px;fill:#c0312b}
+.cf-end .e2{left:14%;bottom:10%;width:42px;fill:#74b1d4}
+.cf-end .e3{right:8%;top:10%;width:56px;fill:#eeb033}
+.cf-end .e4{right:16%;bottom:14%;width:84px;fill:#74b1d4}
+.cf-end .e5{right:4%;bottom:44%;width:30px;fill:#c0312b}
 .cf-end .btns{margin-top:32px;justify-content:center}
-.cf-end .go{background:#fff;color:#14295a}.cf-end .go2{background:rgba(255,255,255,.16);color:#fff}
+.cf-end .go{background:#c0312b;color:#fff}.cf-end .go2{background:#10224a;color:#fff}
 .cf~.foot,.cf .ai-note{margin-top:0}
 .cf>.in:last-child{padding-top:32px;padding-bottom:8px}
 @media (max-width:900px){
@@ -997,7 +1014,9 @@ html:has(.cf){scroll-padding-top:150px}
   .cf-speakers figure{min-height:250px}
   .cf-list div{grid-template-columns:minmax(0,1fr);gap:2px}
   .g-a{aspect-ratio:16/9}.g-b,.g-c{height:auto;aspect-ratio:3/2}
-  .cf-end{margin-top:72px}.cf-end .in{padding-top:64px;padding-bottom:64px}
+  .cf-end{margin-top:72px}
+  .cf-end .e1{width:40px;top:5%;left:4%}.cf-end .e3{width:32px;top:4%}.cf-end .e2,.cf-end .e4,.cf-end .e5{display:none}
+  .cf-verse p{max-width:none}.cf-verse .d1{width:36px;right:4%}.cf-verse .d2,.cf-verse .d3,.cf-verse .d4{display:none}.cf-end .in{padding-top:64px;padding-bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){.cf-tabs a::after{transition:none}}
 /* 대회 스케치: 주제곡 버튼 · 대회 영상 목록 */
