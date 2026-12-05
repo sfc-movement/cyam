@@ -9,7 +9,7 @@ const UNION_MEMBERS = [
     region: '대구경북U',
     campus: '영남대SFC',
     email: 'hejal108091@gmail.com',
-    photo: ''
+    photo: 'assets/img/people/union-lee-heejae.jpg'
   },
   {
     role: '38대 학원연합 총무',
