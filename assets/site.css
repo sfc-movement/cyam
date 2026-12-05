@@ -1067,3 +1067,50 @@ html:has(.cf){scroll-padding-top:150px}
   .cf-ticker{-webkit-mask:none;mask:none;white-space:normal}
   .tk-run span[aria-hidden]{display:none}
 }
+
+/* ════ 사역·모임 스케치 문법: 사진을 꽉 채운 첫 화면 · 화면 폭 쉬어 가는 사진 · 글과 큰 사진 번갈아 · 가운데가 커지는 사진 넘김. 힘주는 곳은 첫 화면과 사진 넘김 두 곳 ════ */
+.cf-hero-ph{position:relative;color:#fff;overflow:hidden;min-height:min(80vh,760px);display:flex;align-items:flex-end}
+.cf-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cf-hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,32,.88) 0%,rgba(10,14,32,.55) 38%,rgba(10,14,32,.1) 70%),linear-gradient(90deg,rgba(10,14,32,.45) 0%,rgba(10,14,32,0) 55%)}
+.cf-hero-ph .in{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:56px}
+.cf-hero-ph .cf-crumb{color:rgba(255,255,255,.8)}
+.cf-hero-ph .cf-crumb a{background:rgba(255,255,255,.16);color:#fff}
+.cf-hero-ph h1{text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.cf-hero-ph h1 .c-sky{color:#a9d6f0}.cf-hero-ph h1 .c-red{color:#ff8f86}.cf-hero-ph h1 .c-yel{color:#f6c95a}
+.cf-hero-ph .cf-meta{color:rgba(255,255,255,.88)}
+.cf-hero-ph .cf-song .go2{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:none}
+.cf-hero-ph .cf-ticker{color:rgba(255,255,255,.8)}
+.cf-hero-ph .cf-ph-cap{position:absolute;right:max(4vw,18px);top:20px;z-index:1;font-size:12px;color:rgba(255,255,255,.7)}
+.cf-band{margin:96px 0 0;height:clamp(320px,46vw,640px)}
+.cf-band img{width:100%;height:100%;object-fit:cover;display:block}
+/* 오후 프로그램: 글과 큰 사진을 좌우로 번갈아 */
+.cf-rows{margin-top:64px;display:grid;gap:clamp(48px,6vw,88px)}
+.cf-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.cf-row.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.cf-row.rev figure{order:2}
+.cf-row figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:3/2}
+.cf-row img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-row h3{font:700 clamp(44px,5vw,72px)/1 var(--display);letter-spacing:-.03em}
+.cf-row h3.c-sky{color:var(--c-sky-t)}.cf-row h3.c-red{color:var(--c-red-t)}.cf-row h3.c-yel{color:var(--c-yel-t)}
+.cf-row .pm-when{margin-top:14px;font:var(--w-card) 16px var(--sans)}
+.cf-row p:last-child{margin-top:10px;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink-2)}
+/* 현장 사진: 가운데 사진이 크게 */
+#scene .cf-head{margin-bottom:0}
+.cf-car{margin-top:48px;overflow:hidden}
+.cf-track{display:flex;align-items:center;gap:20px;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.cf-shot{flex:0 0 min(64vw,880px);margin:0;border-radius:22px;overflow:hidden;aspect-ratio:3/2;opacity:.4;transform:scale(.86);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.cf-shot.on{opacity:1;transform:none;cursor:default}
+.cf-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.cf-ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cf-ctrl button:hover{border-color:var(--ink)}
+.cf-ctrl svg{width:16px;height:16px}
+.cf-count{min-width:4em;text-align:center;font:var(--w-menu) 14px var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+#scene .cf-credit{text-align:center}
+@media (max-width:900px){
+  .cf-hero-ph{min-height:620px}.cf-hero-ph .in{padding-bottom:40px}
+  .cf-row,.cf-row.rev{grid-template-columns:minmax(0,1fr)}.cf-row.rev figure{order:0}
+  .cf-shot{flex-basis:82vw}
+  .cf-band{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){.cf-track,.cf-shot{transition:none}}
