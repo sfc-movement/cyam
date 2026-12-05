@@ -154,115 +154,148 @@ def render_session(s):
     </section>'''
 
 def render_post(d):
-    meta = ''.join(f'<span>{e(x)}</span>' for x in [d.get('when') or fmt_date(d.get('date'), True), d.get('place')] if x)
-    facts = ''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in
-                    [('일시', d.get('when') or fmt_date(d.get('date'), True)), ('장소', d.get('place')), ('주최', d.get('host'))] if v)
-    theme = ''
-    sub = f'<span>{e(d["theme_sub"])}</span>' if d.get('theme_sub') else ''
-    if d.get('theme_title'):
-        theme = f'<div class="theme"><b>{e(d["theme_title"])}</b>{sub}</div>'
-    ov_right = f'''<div>
-        {theme}
-        {f'<p class="lede">{md_inline(d["lede"])}</p>' if d.get('lede') else ''}
-        {f'<dl class="facts">{facts}</dl>' if facts else ''}
-      </div>'''
-    if d.get('cover'):
-        ov = f'''<section class="ov" aria-label="개요">
-      <figure class="ov-cover" style="margin:0"><img src="{e(d["cover"])}" alt="{e(d.get("cover_alt") or d.get("title"))}"></figure>
-      {ov_right}
-    </section>'''
-    else:
-        ov = f'<section class="ov ov-solo" aria-label="개요">{ov_right}</section>'
+    """포럼·모임 스케치: 사진 중심 문법(CLAUDE.md '페이지 문법 두 갈래').
+    꽉 찬 사진 첫 화면 → 따라오는 탭 → 개요(표지+순서) → 묶음마다 글과 큰 사진을 번갈아 → 마치며 → 사진 넘김."""
+    hero_img = d.get('hero') or d.get('thumbnail') or ''
+    files = [f for f in (d.get('files') or []) if f.get('file')]
+    pics = [g for g in (d.get('gallery') or []) if g.get('image')]
+    br = lambda t: '<br>'.join(e(x) for x in (t or '').split('\n'))
 
-    prog = ''
-    if d.get('program'):
-        items = ''.join(
-            f'<li{OFF if p.get("skipped") else ""}><span>{e(p.get("name"))}'
-            f'{small(p.get("note"))}</span></li>'
-            for p in d['program'])
-        prog = f'<h2 class="sh">{e(d.get("program_title") or "프로그램 순서")}</h2>\n    <ol class="prog flat">{items}</ol>'
+    def dl(f, cls, inner):
+        name = f.get('download_name') or f['file'].split('/')[-1]
+        return f'<a class="{cls}" href="{e(f["file"])}" download="{e(name)}">{inner}</a>'
 
-    ses_html, half_buf = [], []
-    def flush():
-        if half_buf:
-            ses_html.append('<div class="field">' + ''.join(half_buf) + '</div>')
-            half_buf.clear()
+    btns = ''
+    if files:
+        lab = '자료집 받기' if '자료집' in (files[0].get('label') or '') else (files[0].get('label') or '자료 받기')
+        btns += dl(files[0], 'piece go', DOWN + e(lab))
+    if pics:
+        btns += '<a class="piece go2" href="#gallery">' + ('사진 넘겨 보기' if d.get('gallery_shape') == 'square' else '현장 사진 보기') + '</a>'
+    when = d.get('when') or fmt_date(d.get('date'), True)
+    meta = ' · '.join(e(x) for x in [when, d.get('place')] if x)
+    bg = f'<img class="cf-hero-bg" src="{e(hero_img)}" alt="{e(d.get("thumbnail_alt") or d.get("title"))}">' if hero_img else ''
+    sub = f'<p class="cf-meta">{e(d["theme_sub"])}</p>' if d.get('theme_sub') else ''
+    hero = f'''<section class="cf-hero cf-hero-ph{'' if hero_img else ' noimg'}">
+    {bg}
+    <div class="in">
+      <p class="fx-kicker">{e(d.get('title'))}</p>
+      <h1>{e(d.get('theme_title') or d.get('title'))}</h1>
+      {sub}
+      <p class="fx-meta">{meta}</p>
+      {f'<div class="btns">{btns}</div>' if btns else ''}
+    </div>
+  </section>'''
+
+    # 묶음 나누기: group 이 있는 글에서 새 묶음. in_overview 글은 개요 설명으로 보낸다.
+    ov_extra, blocks = [], []
     for s in d.get('sessions') or []:
-        if s.get('group'):
-            flush()
-            ses_html.append(f'<h3 class="sh" style="margin-top:40px">{e(s["group"])}</h3>')
-        if s.get('half'):
-            half_buf.append(render_session(s))
-        else:
-            flush(); ses_html.append(render_session(s))
-    flush()
-    sessions = (f'<h2 class="sh">{e(d.get("sessions_title") or "사역 스케치")}</h2>\n' + '\n'.join(ses_html)) if ses_html else ''
+        if s.get('in_overview'):
+            ov_extra.append(s)
+            continue
+        if s.get('group') or not blocks:
+            t = s.get('group') or d.get('sessions_title') or '사역 스케치'
+            blocks.append({'title': t, 'intro': s.get('group_intro'), 'tab': s.get('group_tab') or t, 'items': []})
+        blocks[-1]['items'].append(s)
 
-    qs = ''
-    if d.get('questions'):
-        li = ''.join(f'<li><b class="n">{i}</b><div><h4>{e(q.get("title"))}</h4><p>{e(q.get("text"))}</p></div></li>'
-                     for i, q in enumerate(d['questions'], 1))
-        intro = f'<p style="margin:-6px 0 14px;font-size:16px;color:var(--ink-2)">{e(d["questions_intro"])}</p>' if d.get('questions_intro') else ''
-        qs = f'<h2 class="sh">{e(d.get("questions_title") or "나눔 질문")}</h2>{intro}<ol class="qs">{li}</ol>'
+    facts = ''.join(f'<div{OFF if p.get("skipped") else ""}><dt>{e(p.get("name"))}</dt><dd>{e(p.get("note"))}</dd></div>'
+                    for p in d.get('program') or [])
+    host = f'<p class="fx-host">주최 · {e(d["host"])}</p>' if d.get('host') else ''
+    ov_right = f'<div><h3 class="fx-h3">{e(d.get("program_title") or "프로그램 순서")}</h3><dl class="fx-list">{facts}</dl>{host}</div>' if facts else ''
+    cover = f'<figure class="fx-cover"><img src="{e(d["cover"])}" alt="{e(d.get("cover_alt") or d.get("title"))}" loading="lazy"></figure>' if d.get('cover') else ''
+    lede = f'<p>{md_inline(d["lede"])}</p>' if d.get('lede') else ''
+    extra = ''.join(f'<p>{md_inline(s["body"])}</p>' for s in ov_extra if s.get('body'))
+    ovgrid = f'<div class="fx-ov{"" if cover else " solo"}">{cover}{ov_right}</div>' if (cover or ov_right) else ''
+    overview = f'''<section class="cf-sec" id="overview" aria-labelledby="ov-h">
+    <div class="in">
+      <div class="cf-head"><h2 id="ov-h">{br(d.get('overview_title') or d.get('place') or '한눈에 보기')}</h2><div class="cf-p">{lede}{extra}</div></div>
+      {ovgrid}
+    </div>
+  </section>'''
+
+    def photo_of(s):
+        return next((p for p in s.get('photos') or [] if p.get('image') and p['image'] != hero_img), None)
+
+    def row(s, rev):
+        ph = photo_of(s)
+        pts = ''.join(f'<li>{md_inline(p)}</li>' for p in s.get('points') or [])
+        head = (f'<p class="fx-by">{e(s["byline"])}</p>' if s.get('byline') else '') + f'<h3>{e(s.get("title"))}</h3>'
+        rest = ((f'<p>{md_inline(s["body"])}</p>' if s.get('body') else '')
+                + (f'<ul class="fx-pts">{pts}</ul>' if pts else '')
+                + (f'<p class="fx-q">{e(s["quote"])}</p>' if s.get('quote') else '')
+                + (f'<p>{md_inline(s["after"])}</p>' if s.get('after') else ''))
+        if not ph:
+            return f'<article class="cf-row nophoto"><div>{head}</div><div>{rest}</div></article>'
+        cls = 'cf-row' + (' rev' if rev else '') + ('' if s.get('half') else ' fx-big')
+        return (f'<article class="{cls}"><figure><img src="{e(ph["image"])}" alt="{e(ph.get("alt"))}" loading="lazy"></figure>'
+                f'<div>{head}{rest}</div></article>')
+
+    tabs, secs = ['<a href="#overview">개요</a>'], []
+    for bi, bl in enumerate(blocks, 1):
+        rows, k = [], 0
+        for s in bl['items']:
+            rows.append(row(s, k % 2 == 1))
+            if photo_of(s):
+                k += 1
+        intro = f'<p>{e(bl["intro"])}</p>' if bl.get('intro') else ''
+        tabs.append(f'<a href="#b{bi}">{e(bl["tab"])}</a>')
+        secs.append(f'''<section class="cf-sec" id="b{bi}" aria-labelledby="b{bi}-h">
+    <div class="in">
+      <div class="cf-head"><h2 id="b{bi}-h">{e(bl['title'])}</h2><div class="cf-p">{intro}</div></div>
+      <div class="cf-rows">{''.join(rows)}</div>
+    </div>
+  </section>''')
+        if bi == 1 and d.get('band'):
+            secs.append(f'<figure class="cf-band"><img src="{e(d["band"])}" alt="{e(d.get("band_alt"))}" loading="lazy"></figure>')
 
     closing = ''
-    if (d.get('closing') or '').strip():
-        closing = f'<h2 class="sh">{e(d.get("closing_title") or "마치며")}</h2><div class="close">{md(d["closing"])}</div>'
+    if (d.get('closing') or '').strip() or d.get('questions'):
+        qs = ''.join(f'<div><dt>{e(q.get("title"))}</dt><dd>{e(q.get("text"))}</dd></div>' for q in d.get('questions') or [])
+        qi = f'<p class="fx-qi">{e(d["questions_intro"])}</p>' if d.get('questions_intro') else ''
+        qblock = f'<div class="fx-qs"><h3 class="fx-h3">{e(d.get("questions_title") or "나눔 질문")}</h3>{qi}<dl class="fx-list">{qs}</dl></div>' if qs else ''
+        tabs.append('<a href="#close">마치며</a>')
+        closing = f'''<section class="cf-sec" id="close" aria-labelledby="cl-h">
+    <div class="in">
+      <div class="cf-head"><h2 id="cl-h">{e(d.get('closing_title') or '마치며')}</h2><div class="cf-p">{md(d.get('closing') or '')}</div></div>
+      {qblock}
+    </div>
+  </section>'''
 
+    LA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>'
+    RA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>'
     gal = ''
-    pics = [g for g in (d.get('gallery') or []) if g.get('image')]
     if pics:
-        figs = ''.join(f'<figure><img src="{e(g["image"])}" alt="{e(g.get("alt"))}"></figure>' for g in pics)
-        gal = f'''<h2 class="sh">{e(d.get("gallery_title") or "현장 사진")}</h2>
-    <div class="gal">
-      <div class="gal-track" id="gal" tabindex="0" aria-label="사진 모음">{figs}</div>
-      <div class="gal-ctrl"><button id="gp" aria-label="이전 사진">{ARL}</button><button id="gn" aria-label="다음 사진">{ARR}</button></div>
-    </div>'''
+        gt = d.get('gallery_title') or '현장 사진'
+        tabs.append(f'<a href="#gallery">{e(gt)}</a>')
+        shots = ''.join(f'<figure class="cf-shot{" on" if i == 1 else ""}"><img src="{e(g["image"])}" alt="{e(g.get("alt"))}" loading="lazy"></figure>'
+                        for i, g in enumerate(pics))
+        sq = ' square' if d.get('gallery_shape') == 'square' else ''
+        gal = f'''<div class="in"><div class="cf-head"><h2 id="gl-h">{e(gt)}</h2><div class="cf-p"></div></div></div>
+    <div class="cf-car{sq}" aria-labelledby="gl-h"><div class="cf-track" id="cftrack">{shots}</div></div>
+    <div class="in"><div class="cf-ctrl"><button type="button" id="cfprev" aria-label="이전 사진">{LA}</button><span class="cf-count" id="cfcount">{min(2, len(pics))} / {len(pics)}</span><button type="button" id="cfnext" aria-label="다음 사진">{RA}</button></div></div>'''
 
-    files = ''.join(
-        f'''<a class="dl piece" href="{e(f["file"])}" download="{e(f.get("download_name") or f["file"].split("/")[-1])}" target="_blank" rel="noopener">
-      {DOWN}<span><b>{e(f.get("label") or "자료 받기")}</b>{small(f.get("desc"))}</span>
-    </a>''' for f in (d.get('files') or []) if f.get('file'))
-    if files:
-        files = f'<div class="dls">{files}</div>'
-
+    dls = ''.join(dl(f, 'fx-dl', DOWN + f'<span><b>{e(f.get("label") or "자료 받기")}</b>'
+                     + (f'<small>{e(f["desc"])}</small>' if f.get('desc') else '') + '</span>') for f in files)
     ai = ''
     if d.get('ai_notice'):
         txt = d.get('ai_text') or '이 글은 생성형 AI(Claude)를 활용해 요약·정리했습니다. 요약 과정에서 발표자의 의도와 다르게 표현된 부분이 있을 수 있습니다.'
         ai = f'<aside class="ai-note" aria-label="AI 활용 고지"><b>AI 활용 고지</b>{md(txt)}</aside>'
 
-    script = '''<script>
-{const g=document.getElementById('gal');if(g){const step=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});
-document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
-g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}}
-</script>''' if gal else ''
-
-    return f'''<main>
-  <section class="sub-hero">
+    return f'''<main id="main" class="cf fx">
+  {hero}
+  <nav class="cf-tabs" aria-label="스케치 바로가기"><div class="in">{''.join(tabs)}</div></nav>
+  {overview}
+  {chr(10).join(secs)}
+  {closing}
+  <section class="cf-sec" id="gallery" aria-label="사진과 자료">
+    {gal}
     <div class="in">
-      <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>›</span><span>대학사역</span><span>›</span><a href="forum.html">대학사역포럼</a></nav>
-      <h1>대학사역포럼</h1>
-__LNB__
+      {dls}
+      {ai}
+      <a class="back piece" href="forum.html">{ARL}대학사역포럼 목록</a>
     </div>
   </section>
+</main>'''
 
-  <article class="in"><div class="post">
-    <header class="post-head">
-      <h1>{e(d.get("title"))}</h1>
-      <div class="bmeta"><span class="bchip piece">{e(d.get("category") or "포럼 스케치")}</span>{meta}</div>
-    </header>
-    {ov}
-    {prog}
-    {sessions}
-    {qs}
-    {closing}
-    {gal}
-    {files}
-    {ai}
-    <a class="back piece" href="forum.html">{ARL}대학사역포럼 목록</a>
-  </div></article>
-</main>
-{script}'''
 
 def render_list(posts):
     if not posts:
@@ -300,7 +333,7 @@ PAGES = [
  ('union.html', f'전국학생신앙운동 학원연합 · {SITE}', '전국 캠퍼스 운동원들이 함께 세워가는 전국학생신앙운동 학원연합입니다.', '대학사역', S/'union.html', []),
  ('union-members.html', f'위원 소개 · 전국학생신앙운동 학원연합 · {SITE}', '38대 학원연합 위원들을 소개합니다.', '대학사역', S/'union-members.html', ['assets/union-members.js']),
  ('union-banner.html', f'학원연합기치문·주력운동 · 전국학생신앙운동 학원연합 · {SITE}', '전국학생신앙운동 학원연합이 지향하는 기치문과 한 해의 주력운동을 소개합니다.', '대학사역', S/'union-banner.html', []),
- ('conf-53.html', f'제53회 전국SFC 대학생대회 스케치 · 우리가 사랑하자 · {SITE}', '2026년 6월 30일부터 7월 4일까지 호서대학교 아산캠퍼스에서 열린 제53회 전국SFC 대학생대회 「우리가 사랑하자」 스케치.', '대학사역', S/'conf-53.html', []),
+ ('conf-53.html', f'제53회 전국SFC 대학생대회 스케치 · 우리가 사랑하자 · {SITE}', '2026년 6월 30일부터 7월 4일까지 호서대학교 아산캠퍼스에서 열린 제53회 전국SFC 대학생대회 「우리가 사랑하자」 스케치.', '대학사역', S/'conf-53.html', ['assets/sketch.js']),
  ('union-activities.html', f'모임 안내·사역 스케치 · 전국학생신앙운동 학원연합 · {SITE}', '전국학생신앙운동 학원연합의 다가오는 모임 안내와 함께한 사역 스케치를 모읍니다.', '대학사역', S/'union-activities.html', []),
 ]
 for out, title, desc, menu, src, js in PAGES:
@@ -315,7 +348,7 @@ for old in R.glob('forum-*.html'):
         old.unlink(); print('removed', old.name)
 for d in posts:
     page(d['href'], f'{e(d.get("title"))} · {SITE}', e(d.get('summary') or d.get('title')), '대학사역',
-         render_post(d), og_image=d.get('thumbnail') or '')
+         render_post(d), ['assets/sketch.js'], og_image=d.get('thumbnail') or '')
 
 # ── 학생사역연구소 · 학생사역자료 (content/resources/*.json → 카드 페이지) ──────
 LAB = '학생사역연구소'

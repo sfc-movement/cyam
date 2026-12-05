@@ -66,6 +66,11 @@ collections:
           - { name: note, label: 발표자·메모, widget: string, required: false }
           - { name: skipped, label: 진행하지 못함, widget: boolean, default: false, required: false }
 
+      - { name: hero, label: 첫 화면 사진, widget: image, required: false, hint: "화면을 꽉 채우는 가로 사진. 비우면 목록 사진" }
+      - { name: overview_title, label: 개요 제목, widget: text, required: false, hint: "개요 칸 왼쪽 큰 제목. 줄을 바꾸면 두 줄로. 비우면 장소" }
+      - { name: band, label: 쉬어 가는 사진, widget: image, required: false, hint: "첫 묶음 뒤에 화면 폭 전체로 들어가는 가로 사진" }
+      - { name: band_alt, label: 쉬어 가는 사진 설명, widget: string, required: false }
+      - { name: gallery_shape, label: 사진 넘김 모양, widget: select, options: [{ label: "가로 사진", value: "wide" }, { label: "정사각 카드", value: "square" }], default: "wide", required: false }
       - { name: sessions_title, label: 스케치 제목, widget: string, required: false, default: 사역 스케치 }
       - name: sessions
         label: 스케치(순서별 글)
@@ -77,7 +82,10 @@ collections:
           - { name: title, label: 제목, widget: string }
           - { name: byline, label: 발표자 줄, widget: string, required: false, hint: "예: 주제 발제 · 홍길동 간사(○○지부)" }
           - { name: group, label: 묶음 제목, widget: string, required: false, hint: "여기부터 새 묶음이 시작될 때만. 예: 현장 발제" }
-          - { name: half, label: 반 칸으로(두 개씩 나란히), widget: boolean, default: false, required: false }
+          - { name: group_tab, label: 묶음 탭 이름(짧게), widget: string, required: false, hint: "위쪽 따라오는 탭에 보일 이름. 비우면 묶음 제목" }
+          - { name: group_intro, label: 묶음 설명, widget: string, required: false, hint: "묶음 제목 오른쪽에 붙는 한두 문장" }
+          - { name: in_overview, label: 개요 설명으로 보내기, widget: boolean, default: false, required: false, hint: "여는 시간처럼 짧은 글은 개요 칸 설명으로" }
+          - { name: half, label: 작은 사진으로(현장 발제처럼 여러 개일 때), widget: boolean, default: false, required: false }
           - name: photos
             label: 사진(1~2장)
             label_singular: 사진

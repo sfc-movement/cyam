@@ -1114,3 +1114,54 @@ html:has(.cf){scroll-padding-top:150px}
   .cf-band{margin-top:64px}
 }
 @media (prefers-reduced-motion:reduce){.cf-track,.cf-shot{transition:none}}
+
+/* ── 포럼·모임 스케치 글 템플릿(build.py render_post) — 사진 중심 문법 ── */
+.fx .cf-hero-ph h1{color:#fff;font-size:clamp(40px,6.4vw,88px)}
+.fx-kicker{margin-top:28px;font:var(--w-card) 18px var(--sans);color:rgba(255,255,255,.92)}
+.fx .cf-hero-ph h1{margin-top:10px}
+.fx .cf-hero-ph .cf-meta{font-size:clamp(18px,1.6vw,22px);color:#fff}
+.fx-meta{margin-top:8px;font-size:15px;color:rgba(255,255,255,.8)}
+.fx .cf-hero-ph .btns{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.fx .cf-hero-ph .go{background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.fx .cf-hero-ph .go svg{width:16px;height:16px}
+.fx .cf-hero-ph .go2{background:rgba(255,255,255,.16);color:#fff}
+.fx-ov{margin-top:48px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;align-items:start}
+.fx-cover{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 44px rgba(16,34,74,.14)}
+.fx-cover img{display:block;width:100%;height:auto}
+.fx-h3{font:var(--w-card) 19px var(--sans)}
+.fx-list{margin-top:14px;border-top:1px solid var(--ink)}
+.fx-list>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fx-list dt{font:var(--w-card) 16.5px/1.5 var(--sans)}
+.fx-list dd{margin:0;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.fx-list .off dt{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1px}
+.fx-host{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.fx .cf-row h3{font:var(--w-sec) clamp(22px,2.2vw,30px)/1.35 var(--sans);letter-spacing:-.03em;word-break:keep-all;color:var(--ink)}
+.fx-by{font:var(--w-menu) 14.5px var(--sans);color:var(--link);margin:0 0 10px!important}
+.fx .cf-row div>p{margin-top:14px;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--ink-2)}
+.fx .cf-row.fx-big figure{aspect-ratio:4/5}
+.fx .cf-row figure img{object-position:50% 30%}
+.fx-pts{margin-top:16px;border-top:1px solid var(--line)}
+.fx-pts li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7;color:var(--ink-2)}
+.fx-pts li strong{color:var(--ink)}
+.fx .cf-row .fx-q{margin-top:20px;font:var(--w-sec) clamp(19px,1.7vw,23px)/1.5 var(--sans);letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.fx .cf-row .fx-q::before{content:"“"}.fx .cf-row .fx-q::after{content:"”"}
+.fx-qs{margin-top:48px}
+.fx-qi{margin-top:6px;font-size:15px;color:var(--ink-2)}
+.fx .cf-p p+p{margin-top:12px}
+.fx .cf-shot img{object-position:50% 30%}
+.fx-dl{display:flex;align-items:center;gap:16px;margin-top:56px;padding:22px 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);color:var(--ink)}
+.fx-dl svg{width:22px;height:22px;flex:none;color:var(--link)}
+.fx-dl b{display:block;font:var(--w-card) 17px var(--sans)}
+.fx-dl small{font-size:14px;color:var(--ink-2)}
+.fx-dl:hover b{color:var(--link)}
+.fx .ai-note{margin-top:32px}
+.fx .back{margin-top:32px}
+@media (max-width:900px){.fx-ov{grid-template-columns:minmax(0,1fr)}.fx-cover{max-width:320px}.fx-list>div{grid-template-columns:minmax(0,1fr)}.fx .cf-row.fx-big figure{aspect-ratio:4/3}}
+.fx .cf-hero-ph.noimg{background:var(--chip)}
+.fx .cf-ctrl svg,.fx .cf-hero-ph .go svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx-ov.solo{grid-template-columns:minmax(0,1fr)}
+.fx .cf-row.nophoto{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.fx .cf-row.nophoto>div:last-child>p:first-child{margin-top:0}
+.cf-car.square .cf-shot{flex-basis:min(44vw,560px);aspect-ratio:1/1}
+.cf-car.square .cf-shot img{object-fit:contain;background:var(--soft)}
+@media (max-width:900px){.fx .cf-row.nophoto{grid-template-columns:minmax(0,1fr)}.cf-car.square .cf-shot{flex-basis:78vw}}
